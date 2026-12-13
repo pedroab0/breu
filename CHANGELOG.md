@@ -5,6 +5,18 @@ All notable changes to the Breu theme will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- T3 Code theme (`npm run build:t3code` → `themes/breu-t3code.json`) with Breu palette, transparent background/glass surfaces, pure `#000000` modals/code blocks, and full Highlights syntax token mapping
+- T3 Code detection and installation support in the NPX CLI installer (`bin/breu.js` / `--tools=t3code`)
+
+### Changed
+
+- Included `build:t3code` in the multi-target `npm run build` pipeline
+- Updated `README.md` and `THEME.md` with T3 Code installation, build, and palette documentation
+
 ## [1.1.0] - 2026-10-12
 
 ### Added

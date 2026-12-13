@@ -4,7 +4,7 @@
 
 # Breu
 
-A dark theme with a true `#000000` black background for OLED displays — available for Visual Studio Code, Warp Terminal, Zsh, Gemini CLI, and OpenCode.
+A dark theme with a true `#000000` black background for OLED displays — available for Visual Studio Code, Warp Terminal, Zsh, Gemini CLI, OpenCode, and T3 Code.
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=pedroab0.breu"><img src="https://img.shields.io/open-vsx/dt/pedroab0/breu?style=for-the-badge&label=Open%20VSX%20Downloads&color=%238BE9FD" alt="Open VSX Downloads" /></a>
@@ -63,6 +63,7 @@ The interactive menu detects your installed tools and lets you choose which ones
 | **Zsh (Syntax)** | `~/.zshrc` or zsh shell | Copies syntax highlighting styles to `~/.breu-zsh-syntax.zsh` |
 | **Gemini CLI** | `~/.gemini` exists | Copies theme config to `~/.gemini/breu-gemini.json` |
 | **OpenCode** | `~/.config/opencode` or CLI | Copies theme config to `~/.config/opencode/themes/breu.json` |
+| **T3 Code** | `~/.t3` exists | Copies theme config to `~/.t3/userdata/themes/breu.json` |
 
 #### Non-Interactive & Automation Flags
 
@@ -286,6 +287,36 @@ npm run build:opencode
 # output: themes/breu-opencode.json
 ```
 
+#### T3 Code
+
+[T3 Code](https://github.com/pingdotgg/t3code) supports custom JSON themes with translucent glass surfaces over a transparent background.
+
+##### Installation
+
+Copy the theme file to T3 Code's themes directory:
+
+```bash
+mkdir -p ~/.t3/userdata/themes
+cp themes/breu-t3code.json ~/.t3/userdata/themes/breu.json
+```
+
+Or import `themes/breu-t3code.json` directly via **Settings → Appearance → Themes → Import theme**.
+
+##### Activation
+
+Select **Breu** in **Settings → Appearance**, or run:
+
+```bash
+t3 theme set breu
+```
+
+##### Building from source
+
+```bash
+npm run build:t3code
+# output: themes/breu-t3code.json
+```
+
 ## Color Palette
 
 | Color | Hex | Usage |
@@ -305,7 +336,7 @@ npm run build:opencode
 ## Features
 
 - True black (`#000000`) background for OLED displays
-- Multi-platform themes (VS Code, Warp, Gemini CLI, Zsh, OpenCode)
+- Multi-platform themes (VS Code, Warp, Gemini CLI, Zsh, OpenCode, T3 Code)
 - Full terminal ANSI color support
 - Semantic highlighting enabled
 - Comprehensive syntax highlighting for 15+ languages

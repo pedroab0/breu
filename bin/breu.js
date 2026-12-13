@@ -46,7 +46,7 @@ ${C_BOLD}Usage:${C_RESET}
   npx @pedroab0/breu --help          ${C_GRAY}Show this help message${C_RESET}
 
 ${C_BOLD}Available Tools:${C_RESET}
-  vscode, warp, zsh, gemini, opencode
+  vscode, warp, zsh, gemini, opencode, t3code
 `);
   process.exit(0);
 }
@@ -175,6 +175,24 @@ const TOOLS = [
       return `${C_GREEN}✓${C_RESET} Copied OpenCode theme to ${C_CYAN}~/.config/opencode/themes/breu.json${C_RESET}`;
     },
     activationTip: 'Run /theme inside OpenCode and select "breu", or set "theme": "breu" in config.',
+  },
+  {
+    id: 't3code',
+    name: 'T3 Code',
+    detect: () => {
+      const t3Dir = path.join(HOME, '.t3');
+      return fs.existsSync(t3Dir) ? '~/.t3 detected' : null;
+    },
+    install: (dryRun) => {
+      const src = path.join(THEMES_DIR, 'breu-t3code.json');
+      const destDir = path.join(HOME, '.t3', 'userdata', 'themes');
+      const dest = path.join(destDir, 'breu.json');
+      if (dryRun) return `${C_GRAY}[dry-run] Would copy ${src} → ${dest}${C_RESET}`;
+      fs.mkdirSync(destDir, { recursive: true });
+      fs.copyFileSync(src, dest);
+      return `${C_GREEN}✓${C_RESET} Copied T3 Code theme to ${C_CYAN}~/.t3/userdata/themes/breu.json${C_RESET}`;
+    },
+    activationTip: 'Open T3 Code > Settings > Appearance and select "Breu" (or run "t3 theme set breu").',
   },
 ];
 
