@@ -11,6 +11,7 @@ AGENTS.md
 
 # CI / Tooling
 .github/
+.vercel/
 .vscode/
 .vscodeignore
 .gitattributes
