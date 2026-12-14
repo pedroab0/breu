@@ -51,6 +51,7 @@ The interactive menu detects your installed tools and lets you choose which ones
   [✔] Zsh (Prompt & Syntax Highlighting) (~/.zshrc detected)
   [✔] Gemini CLI (~/.gemini detected)
   [ ] OpenCode (not detected)
+  [ ] T3 Code (not detected)
 ```
 
 #### What It Configures
@@ -119,7 +120,7 @@ cp themes/breu-warp.yaml ~/.warp/themes/breu.yaml
 
 Open Warp and go to **Settings > Appearance > Current Theme**, then select **Breu**.
 
-#### Building from source
+##### Building from source
 
 ```bash
 npm run build:warp

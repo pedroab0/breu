@@ -23,10 +23,11 @@ A dark theme with a pure `#000000` black background and carefully curated color 
 ```text
 breu-color-theme.json
 ├── name: "Breu"
-├── type: "dark"
+├── semanticClass: "theme.breu"
 ├── semanticHighlighting: true
-├── colors: { ... }        # UI colors
-└── tokenColors: [ ... ]   # Syntax highlighting
+├── semanticTokenColors: { ... } # IDE semantic token colors
+├── colors: { ... }              # UI colors
+└── tokenColors: [ ... ]         # Syntax highlighting
 ```
 
 ---
@@ -173,23 +174,38 @@ The OpenCode theme maps the Breu color palette to OpenCode's semantic UI, diff, 
 | `accent` | `*CYAN` | Interactive highlights and cursor |
 | `text` | `*FG` | Primary text |
 | `textMuted` | `*UI_FG_MUTED` | Secondary text |
+| `selectedListItemText` | `*BG` | High-contrast text on active selections and pills |
 | `background` | `none` | Inherits terminal background (OLED true black) |
 | `backgroundPanel` | `transparent` | Transparent panel surfaces |
-| `backgroundElement` | `*UI_SELECTION_50` | Dropdowns, menus, and item backgrounds |
-| `border` | `*UI_BORDER` | Default borders |
-| `borderActive` | `*UI_SELECTION` | Active focus borders |
-| `borderSubtle` | `*UI_GUIDE` | Subtle dividers and guides |
+| `backgroundElement` | `#08090B` | Near-black OLED surface for prompt bar, `/` autocomplete, and active tab |
+| `backgroundMenu` | `*BG` | Pure black (`#000000`) dialogs, popups, and menus |
+| `border` | `*UI_GUIDE` | Default visible borders |
+| `borderActive` | `*UI_SELECTION` | Active focus borders and scrollbar |
+| `borderSubtle` | `*UI_BORDER` | Subtle dividers and guides |
 
 ### Diff View
 
 | OpenCode Key | Breu Anchor | Description |
 |---|---|---|
-| `diffAdded` | `*GREEN` | Added text foreground |
-| `diffRemoved` | `*RED` | Removed text foreground |
+| `diffAdded` / `diffHighlightAdded` | `*GREEN` / `*ANSI_BRIGHT_GREEN` | Added text and inline word highlight |
+| `diffRemoved` / `diffHighlightRemoved` | `*RED` / `*ANSI_BRIGHT_RED` | Removed text and inline word highlight |
 | `diffContext` / `diffHunkHeader` | `*COMMENT` | Context lines and hunk headers |
-| `diffAddedBg` | `#001A0D` | Dark green background for added lines |
-| `diffRemovedBg` | `#1A0000` | Dark red background for removed lines |
+| `diffContextBg` | `transparent` | Transparent context background |
+| `diffAddedBg` / `diffAddedLineNumberBg` | `#001A0D` / `#001208` | Dark green background for added lines and gutter |
+| `diffRemovedBg` / `diffRemovedLineNumberBg` | `#1A0000` / `#120000` | Dark red background for removed lines and gutter |
 | `diffLineNumber` | `*LINE_NUMBER` | Gutter line numbers |
+
+### Syntax
+
+| OpenCode Key | Breu Anchor | Description |
+|---|---|---|
+| `syntaxComment` | `*COMMENT` | Comments and documentation |
+| `syntaxKeyword` / `syntaxOperator` | `*CYAN` | Keywords, storage, modifiers, and operators |
+| `syntaxFunction` | `*GREEN` | Functions and methods |
+| `syntaxVariable` / `syntaxPunctuation` | `*FG` | Variables and brackets/punctuation |
+| `syntaxString` | `*YELLOW` | Strings and characters |
+| `syntaxNumber` | `*PURPLE` | Numbers, booleans, and constants |
+| `syntaxType` | `*PINK` | Types, interfaces, and modules |
 
 ---
 
@@ -331,8 +347,9 @@ The T3 Code theme maps the Breu palette across T3 Code's 61 UI color roles, High
 ## File Structure Summary
 
 ```text
-colors: 54 UI color definitions
-tokenColors: 56 syntax highlighting rules
+semanticTokenColors: 8 semantic token rules
+colors: 132 UI color definitions
+tokenColors: 84 syntax highlighting rules
 ```
 
-Total theme definitions: **110 color rules**
+Total theme definitions: **224 color rules**

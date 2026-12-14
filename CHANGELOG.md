@@ -15,7 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Included `build:t3code` in the multi-target `npm run build` pipeline
-- Updated `README.md` and `THEME.md` with T3 Code installation, build, and palette documentation
+- Refined OpenCode theme (`scripts/build-opencode.js` → `themes/breu-opencode.json`) with near-black `#08090B` element surfaces, pure `#000000` menus and selected list item text, bright ANSI diff highlights, and transparent diff context background
+- Updated `README.md` and `THEME.md` with T3 Code installation, OpenCode mappings, accurate theme rule counts, and build documentation
+
+### Fixed
+
+- OpenCode theme inverted border hierarchy (`border` / `borderSubtle`), light gray prompt/autocomplete surface in OpenCode v2, and `syntaxOperator` color (`#FF79C6` → `#8BE9FD`) to match the VS Code palette
 
 ## [1.1.0] - 2026-10-12
 
