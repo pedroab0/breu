@@ -30,7 +30,7 @@ breu
 The interactive menu detects your installed tools and lets you pick exactly which ones to configure:
 
 ```text
-◆  Breu Theme Installer (v1.2.0 · by @pedroab0)
+◆  Breu Theme Installer (v1.3.0 · by @pedroab0)
 │  Pure black (#000000) OLED theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode, T3 Code & Claude Code
 │  https://github.com/pedroab0/breu
 │

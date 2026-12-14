@@ -21,7 +21,7 @@ const PKG_VERSION = (() => {
   try {
     return JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8')).version;
   } catch (_) {
-    return '1.2.0';
+    return '1.3.0';
   }
 })();
 
