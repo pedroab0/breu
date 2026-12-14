@@ -17,4 +17,5 @@ AGENTS.md
 
 # Assets & build outputs
 assets/
+stale/
 *.vsix

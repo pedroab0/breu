@@ -1,5 +1,8 @@
 # Docs
-docs/
+docs/ROADMAP.md
+
+# Local scratch / unused assets
+stale/
 
 # Build artifacts
 *.vsix
@@ -9,6 +12,3 @@ node_modules/
 
 # OS files
 .DS_Store
-
-# Agents
-AGENTS.md

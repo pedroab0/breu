@@ -13,3 +13,4 @@ examples/**
 bin/**
 .npmignore
 AGENTS.md
+stale/**
