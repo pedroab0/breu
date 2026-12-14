@@ -9,70 +9,63 @@ A dark theme with a true `#000000` black background for OLED displays — availa
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=pedroab0.breu"><img src="https://img.shields.io/open-vsx/dt/pedroab0/breu?style=for-the-badge&label=Open%20VSX%20Downloads&color=%238BE9FD" alt="Open VSX Downloads" /></a>
   <a href="https://www.npmjs.com/package/@pedroab0/breu"><img src="https://img.shields.io/npm/v/@pedroab0/breu?style=for-the-badge&color=%2350FA7B&label=npm" alt="npm package" /></a>
+  <a href="https://www.npmjs.com/package/@pedroab0/breu"><img src="https://img.shields.io/npm/dt/@pedroab0/breu?style=for-the-badge&color=%23BD93F9&label=npm%20Downloads" alt="npm Downloads" /></a>
 </p>
-
-## Screenshots
-
-### TypeScript
-
-![TypeScript](assets/typescript.jpg)
-
-### C#
-
-![C#](assets/c-sharp.jpg)
-
-## More Language Samples
-
-Explore additional language examples at [VS Code Themes](https://vscodethemes.com/e/pedroab0.breu/breu).
 
 ## Installation
 
 ### Quick Install (NPX & Global CLI)
 
-The fastest way to install Breu is using the interactive universal installer via NPX:
+The fastest way to install Breu is using the interactive zero-dependency CLI via NPX:
 
 ```bash
 # Run instantly with zero install
-npx @pedroab0/breu
+npx @pedroab0/breu@latest
 
 # Or install globally
 npm install -g @pedroab0/breu
 breu
 ```
 
-The interactive menu detects your installed tools and lets you choose which ones to configure:
+The interactive menu detects your installed tools and lets you pick exactly which ones to configure:
 
 ```text
-? Which tools would you like to install Breu for?
-  (Use ↑/↓ to navigate, Space to toggle, 'a' to toggle all, Enter to confirm)
-
-❯ [✔] VS Code / VSCodium (code CLI detected)
-  [✔] Warp Terminal (~/.warp detected)
-  [✔] Zsh (Prompt & Syntax Highlighting) (~/.zshrc detected)
-  [✔] Gemini CLI (~/.gemini detected)
-  [ ] OpenCode (not detected)
-  [ ] T3 Code (not detected)
+◆  Breu Theme Installer (v1.2.0 · by @pedroab0)
+│  Pure black (#000000) OLED theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode & T3 Code
+│  https://github.com/pedroab0/breu
+│
+◇  Which tools would you like to install Breu for?
+│  ❯ [✔] 1. VS Code / VSCodium [Detected: code CLI]
+│    [✔] 2. Warp Terminal [Detected: ~/.warp]
+│    [✔] 3. Zsh (Prompt & Syntax Highlighting) [Detected: Oh My Zsh]
+│    [✔] 4. Gemini CLI [Detected: ~/.gemini]
+│    [✔] 5. OpenCode [Detected: ~/.config/opencode]
+│    [✔] 6. T3 Code [Detected: ~/.t3]
+│
+│  Use ↑/↓ (or j/k) to move, [Space] or 1-6 to toggle, [a] all, [Enter] confirm (6), [ESC] exit
 ```
 
 #### What It Configures
 
 | Tool | Detection | Automated Action |
 |---|---|---|
-| **VS Code / VSCodium** | `code` or `codium` CLI | Installs extension via `code --install-extension pedroab0.breu` |
-| **Warp Terminal** | `~/.warp` exists | Copies theme to `~/.warp/themes/breu.yaml` |
-| **Zsh (Prompt)** | `~/.oh-my-zsh` or `~/.zshrc` | Copies prompt to `~/.oh-my-zsh/custom/themes/breu.zsh-theme` or `~/.breu.zsh-theme` |
-| **Zsh (Syntax)** | `~/.zshrc` or zsh shell | Copies syntax highlighting styles to `~/.breu-zsh-syntax.zsh` |
-| **Gemini CLI** | `~/.gemini` exists | Copies theme config to `~/.gemini/breu-gemini.json` |
-| **OpenCode** | `~/.config/opencode` or CLI | Copies theme config to `~/.config/opencode/themes/breu.json` |
-| **T3 Code** | `~/.t3` exists | Copies theme config to `~/.t3/userdata/themes/breu.json` |
+| **VS Code / VSCodium** | `code`, `codium`, or `code-insiders` CLI | Installs `pedroab0.breu` via each detected CLI |
+| **Warp Terminal** | `~/.warp` (or `$XDG_DATA_HOME/warp-terminal` on Linux) | Copies theme to `.../themes/breu.yaml` |
+| **Zsh (Prompt & Syntax)** | `$ZSH` / `~/.oh-my-zsh`, `$ZDOTDIR/.zshrc`, or `zsh` shell | Copies prompt (`breu.zsh-theme`) and syntax highlighting (`~/.breu-zsh-syntax.zsh`) |
+| **Gemini CLI** | `$GEMINI_CLI_HOME` / `~/.gemini` or `gemini` CLI | Copies theme config to `~/.gemini/breu-gemini.json` |
+| **OpenCode** | `$OPENCODE_CONFIG_DIR`, `$XDG_CONFIG_HOME/opencode`, `.opencode`, or CLI | Copies theme config to `.../themes/breu.json` (`--global` or `--local`) |
+| **T3 Code** | `$T3_HOME` / `~/.t3` or `t3` CLI | Copies theme config to `~/.t3/userdata/themes/breu.json` |
 
 #### Non-Interactive & Automation Flags
 
 ```bash
-npx @pedroab0/breu --all           # Install to all detected tools without prompts
-npx @pedroab0/breu --tools=warp,zsh # Install only to specific tools
-npx @pedroab0/breu --dry-run       # Simulate installation without writing files
-npx @pedroab0/breu --help          # Show usage and available flags
+npx @pedroab0/breu@latest --all                    # Install to all detected tools without prompts
+npx @pedroab0/breu@latest --tools warp,zsh,t3code  # Install only to specific tools (or "all")
+npx @pedroab0/breu@latest --tool opencode --local  # Install OpenCode theme into current workspace (.opencode)
+npx @pedroab0/breu@latest --symlink                # Create symlinks instead of copying theme files
+npx @pedroab0/breu@latest --dry-run                # Simulate installation without modifying files
+npx @pedroab0/breu@latest --list                   # List available tools, detection status, and paths
+npx @pedroab0/breu@latest --help                   # Show usage and available flags
 ```
 
 ---
@@ -317,6 +310,20 @@ t3 theme set breu
 npm run build:t3code
 # output: themes/breu-t3code.json
 ```
+
+## Screenshots
+
+### TypeScript
+
+![TypeScript](assets/typescript.jpg)
+
+### C#
+
+![C#](assets/c-sharp.jpg)
+
+## More Language Samples
+
+Explore additional language examples at [VS Code Themes](https://vscodethemes.com/e/pedroab0.breu/breu).
 
 ## Color Palette
 

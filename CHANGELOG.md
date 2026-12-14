@@ -5,22 +5,25 @@ All notable changes to the Breu theme will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.2.0] - 2026-12-13
 
 ### Added
 
 - T3 Code theme (`npm run build:t3code` → `themes/breu-t3code.json`) with Breu palette, transparent background/glass surfaces, frosted glass modals/composer/popovers/toasts, pure `#000000` code blocks, and full Highlights syntax token mapping
-- T3 Code detection and installation support in the NPX CLI installer (`bin/breu.js` / `--tools=t3code`)
+- Revamped zero-dependency interactive CLI (`bin/breu.js` / `npx @pedroab0/breu@latest`) with Clack-style tree UI, `NO_COLOR` support, vim (`j`/`k`) & number (`1-6`) shortcuts, clean `ESC`/`q` cancellation, non-TTY interactive fallback, environment & activation checks, and new flags (`--list`, `--version`, `--local`/`--global`, `--symlink`, space-separated `--tools`, tool aliases)
+- Automated CLI unit test suite (`test/test_cli.js` / `npm test`) and tarball check script (`npm run pack:check`)
 
 ### Changed
 
 - Included `build:t3code` in the multi-target `npm run build` pipeline
 - Refined T3 Code theme (`scripts/build-t3code.js` → `themes/breu-t3code.json`) with cyan (`#8BE9FD`) inline chat code and translucent frosted glass (`blur(12px)`) across modals, composer bar, popovers, menus, tooltips, and toasts
 - Refined OpenCode theme (`scripts/build-opencode.js` → `themes/breu-opencode.json`) with near-black `#08090B` element surfaces, pure `#000000` menus and selected list item text, bright ANSI diff highlights, and transparent diff context background
-- Updated `README.md` and `THEME.md` with T3 Code installation, OpenCode mappings, accurate theme rule counts, and build documentation
+- Enhanced tool detection in `bin/breu.js` with cross-platform binary checks (`which`/`where`), `$OPENCODE_CONFIG_DIR`, `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME` (Linux Warp), `$ZSH`/`$ZSH_CUSTOM`/`$ZDOTDIR`, `$GEMINI_CLI_HOME`, and `$T3_HOME`
+- Updated `README.md` and `THEME.md` with T3 Code installation, upgraded CLI documentation, OpenCode mappings, accurate theme rule counts, and build documentation
 
 ### Fixed
 
+- VSCodium (`codium` / `code-insiders`) extension installation in `bin/breu.js` (previously detected but only ran `code`)
 - OpenCode theme inverted border hierarchy (`border` / `borderSubtle`), light gray prompt/autocomplete surface in OpenCode v2, and `syntaxOperator` color (`#FF79C6` → `#8BE9FD`) to match the VS Code palette
 
 ## [1.1.0] - 2026-10-12

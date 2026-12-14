@@ -1,6 +1,7 @@
 # Source & scripts
 src/
 scripts/
+test/
 
 # Examples & docs
 examples/

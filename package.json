@@ -2,7 +2,7 @@
   "name": "breu",
   "displayName": "Breu",
   "description": "A dark theme with pure black background.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "pedroab0",
   "author": {
     "name": "Pedro Barbosa",
@@ -22,6 +22,8 @@
     "build:opencode": "node ./scripts/build-opencode.js",
     "build:t3code": "node ./scripts/build-t3code.js",
     "install:theme": "node ./bin/breu.js",
+    "test": "node ./test/test_cli.js",
+    "pack:check": "npm pack --dry-run",
     "package": "vsce package",
     "vscode:prepublish": "npm run build",
     "publish:npm": "node ./scripts/publish-npm.js",
@@ -51,7 +53,13 @@
     "dracula",
     "color theme",
     "syntax highlighting",
-    "breu"
+    "breu",
+    "warp",
+    "zsh",
+    "gemini-cli",
+    "opencode",
+    "t3-code",
+    "cli"
   ],
   "icon": "assets/breu.png",
   "galleryBanner": {
