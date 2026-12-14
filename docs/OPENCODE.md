@@ -260,7 +260,7 @@ The OpenCode build script is registered in `package.json` and runs as part of th
 ```json
 {
   "scripts": {
-    "build": "node ./scripts/build.js && npm run build:warp && npm run build:gemini && npm run build:zsh && npm run build:zsh-syntax && npm run build:opencode && npm run build:t3code",
+    "build": "node ./scripts/build.js && npm run build:warp && npm run build:gemini && npm run build:zsh && npm run build:zsh-syntax && npm run build:opencode && npm run build:t3code && npm run build:claude",
     "build:opencode": "node ./scripts/build-opencode.js"
   }
 }
@@ -279,7 +279,8 @@ src/breu.yml
     ├── scripts/build-zsh.js         → themes/breu.zsh-theme          (oh-my-zsh prompt)
     ├── scripts/build-zsh-syntax.js  → themes/breu-zsh-syntax.zsh     (zsh-syntax-highlighting)
     ├── scripts/build-opencode.js    → themes/breu-opencode.json       (OpenCode)
-    └── scripts/build-t3code.js      → themes/breu-t3code.json         (T3 Code)
+    ├── scripts/build-t3code.js      → themes/breu-t3code.json         (T3 Code)
+    └── scripts/build-claude.js      → themes/breu-claude.json         (Claude Code)
 ```
 
 ---

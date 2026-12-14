@@ -5,7 +5,7 @@
  * https://github.com/pedroab0/breu
  *
  * Install the Breu pure-black (#000000) OLED theme for VS Code, Warp, Zsh,
- * Gemini CLI, OpenCode, and T3 Code.
+ * Gemini CLI, OpenCode, T3 Code, and Claude Code.
  * Usage: npx @pedroab0/breu@latest [options]
  */
 
@@ -62,7 +62,7 @@ const ui = {
 
 function printBanner() {
   ui.header(`Breu Theme Installer ${style.dim(`(v${PKG_VERSION} · by @pedroab0)`)}`);
-  ui.item(style.dim('Pure black (#000000) OLED theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode & T3 Code'));
+  ui.item(style.dim('Pure black (#000000) OLED theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode, T3 Code & Claude Code'));
   ui.item(style.dim('https://github.com/pedroab0/breu'));
   ui.bar();
 }
@@ -74,7 +74,7 @@ ${style.bold('Usage:')}
   (or: breu [options] when installed globally)
 
 ${style.bold('Options:')}
-  --tool, --tools <list>   Target tool(s): vscode, warp, zsh, gemini, opencode, t3code, or "all"
+  --tool, --tools <list>   Target tool(s): vscode, warp, zsh, gemini, opencode, t3code, claude, or "all"
   --all, -y, --yes         Install for all detected tools without prompting
   --global                 Install user-wide (default)
   --local                  Install to workspace-local config where supported (OpenCode)
@@ -131,6 +131,8 @@ const TOOL_ALIASES = {
   'opencode-cli': 'opencode',
   t3: 't3code',
   't3-code': 't3code',
+  'claude-code': 'claude',
+  claudecode: 'claude',
 };
 
 function normalizeToolId(raw) {
@@ -206,6 +208,11 @@ function getToolConfigs(options = {}) {
 
   // T3 Code path
   const t3Dir = env.T3_HOME ? expandHome(env.T3_HOME, home) : path.join(home, '.t3');
+
+  // Claude Code path
+  const claudeDir = env.CLAUDE_CONFIG_DIR
+    ? expandHome(env.CLAUDE_CONFIG_DIR, home)
+    : path.join(home, '.claude');
 
   return [
     {
@@ -476,6 +483,43 @@ function getToolConfigs(options = {}) {
         ok: null,
         hint: 'Open T3 Code > Settings > Appearance and select "Breu" (or run "t3 theme set breu").',
       }),
+    },
+    {
+      id: 'claude',
+      name: 'Claude Code',
+      description: 'Custom OLED terminal theme with Breu UI, diff & fullscreen tokens',
+      targetDisplay: () => formatDisplayPath(path.join(claudeDir, 'themes', 'breu.json'), home),
+      detect: () => {
+        if (fs.existsSync(claudeDir)) return formatDisplayPath(claudeDir, home);
+        if (commandExists('claude')) return 'claude CLI';
+        return null;
+      },
+      install: ({ dryRun, useSymlink }) => {
+        const src = path.join(themesDir, 'breu-claude.json');
+        const dest = path.join(claudeDir, 'themes', 'breu.json');
+        const display = formatDisplayPath(dest, home);
+        if (dryRun) {
+          return { ok: true, messages: [`[dry-run] Would write ${display}`], paths: [dest] };
+        }
+        const res = copyOrLinkFile(src, dest, useSymlink);
+        const mode = res.isSymlink ? 'symlinked' : 'copied';
+        return { ok: true, messages: [`${display} (${mode})`], paths: [dest] };
+      },
+      checkEnv: () => {
+        const settingsPath = path.join(claudeDir, 'settings.json');
+        if (fs.existsSync(settingsPath)) {
+          try {
+            const parsed = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+            if (String(parsed.theme || '').toLowerCase() === 'custom:breu') {
+              return { ok: true, hint: `Active ("custom:breu") in ${formatDisplayPath(settingsPath, home)}.` };
+            }
+          } catch (_) {}
+        }
+        return {
+          ok: false,
+          hint: `Run /theme in Claude Code and select "Breu" (or set "theme": "custom:breu" in ${formatDisplayPath(settingsPath, home)}).`,
+        };
+      },
     },
   ];
 }

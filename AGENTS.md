@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Breu is an OLED pure-black (`#000000`) theme generator for VS Code, Warp, Gemini CLI, Zsh (prompt + syntax highlighting), OpenCode, and T3 Code, shipped with a zero-dependency NPX installer (`@pedroab0/breu`).
+Breu is an OLED pure-black (`#000000`) theme generator for VS Code, Warp, Gemini CLI, Zsh (prompt + syntax highlighting), OpenCode, T3 Code, and Claude Code, shipped with a zero-dependency NPX installer (`@pedroab0/breu`).
 
 ## Architecture
 
@@ -12,7 +12,7 @@ Breu is an OLED pure-black (`#000000`) theme generator for VS Code, Warp, Gemini
 ## Commands
 
 ```bash
-npm run build         # Compile all 7 targets from src/breu.yml into themes/
+npm run build         # Compile all 8 targets from src/breu.yml into themes/
 npm test              # Run CLI unit & subprocess tests (test/test_cli.js)
 npm run pack:check    # Dry-run npm tarball contents (npm pack --dry-run)
 npm run package       # Build .vsix via @vscode/vsce (runs npm run build first)
@@ -38,4 +38,5 @@ See `package.json` for per-target `build:<target>` scripts. There is no linter, 
 - `docs/PUBLISHING.md` — releasing to VS Code Marketplace, Open VSX, and npm, plus `.vscodeignore`/`.npmignore` packaging rules.
 - `docs/OPENCODE.md` — OpenCode theme color mapping rationale and schema details.
 - `docs/T3CODE.md` — T3 Code transparent/glass layering, color mapping, and Pierre Dark CSS syntax overrides.
+- `docs/CLAUDECODE.md` — Claude Code custom theme token mapping, OLED surface/diff blends, and installation.
 - `THEME.md` — full VS Code UI and TextMate scope token mapping reference.

@@ -4,7 +4,7 @@
 
 # Breu
 
-A dark theme with a true `#000000` black background for OLED displays — available for Visual Studio Code, Warp Terminal, Zsh, Gemini CLI, OpenCode, and T3 Code.
+A dark theme with a true `#000000` black background for OLED displays — available for Visual Studio Code, Warp Terminal, Zsh, Gemini CLI, OpenCode, T3 Code, and Claude Code.
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=pedroab0.breu"><img src="https://img.shields.io/open-vsx/dt/pedroab0/breu?style=for-the-badge&label=Open%20VSX%20Downloads&color=%238BE9FD" alt="Open VSX Downloads" /></a>
@@ -31,7 +31,7 @@ The interactive menu detects your installed tools and lets you pick exactly whic
 
 ```text
 ◆  Breu Theme Installer (v1.2.0 · by @pedroab0)
-│  Pure black (#000000) OLED theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode & T3 Code
+│  Pure black (#000000) OLED theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode, T3 Code & Claude Code
 │  https://github.com/pedroab0/breu
 │
 ◇  Which tools would you like to install Breu for?
@@ -41,8 +41,9 @@ The interactive menu detects your installed tools and lets you pick exactly whic
 │    [✔] 4. Gemini CLI [Detected: ~/.gemini]
 │    [✔] 5. OpenCode [Detected: ~/.config/opencode]
 │    [✔] 6. T3 Code [Detected: ~/.t3]
+│    [✔] 7. Claude Code [Detected: ~/.claude]
 │
-│  Use ↑/↓ (or j/k) to move, [Space] or 1-6 to toggle, [a] all, [Enter] confirm (6), [ESC] exit
+│  Use ↑/↓ (or j/k) to move, [Space] or 1-7 to toggle, [a] all, [Enter] confirm (7), [ESC] exit
 ```
 
 #### What It Configures
@@ -55,6 +56,7 @@ The interactive menu detects your installed tools and lets you pick exactly whic
 | **Gemini CLI** | `$GEMINI_CLI_HOME` / `~/.gemini` or `gemini` CLI | Copies theme config to `~/.gemini/breu-gemini.json` |
 | **OpenCode** | `$OPENCODE_CONFIG_DIR`, `$XDG_CONFIG_HOME/opencode`, `.opencode`, or CLI | Copies theme config to `.../themes/breu.json` (`--global` or `--local`) |
 | **T3 Code** | `$T3_HOME` / `~/.t3` or `t3` CLI | Copies theme config to `~/.t3/userdata/themes/breu.json` |
+| **Claude Code** | `$CLAUDE_CONFIG_DIR` / `~/.claude` or `claude` CLI | Copies theme config to `~/.claude/themes/breu.json` |
 
 #### Non-Interactive & Automation Flags
 
@@ -311,6 +313,38 @@ npm run build:t3code
 # output: themes/breu-t3code.json
 ```
 
+#### Claude Code
+
+[Claude Code](https://code.claude.com) supports custom terminal themes with live hot-reloading from `~/.claude/themes/`.
+
+##### Installation
+
+Copy the theme file to Claude Code's themes directory:
+
+```bash
+mkdir -p ~/.claude/themes
+cp themes/breu-claude.json ~/.claude/themes/breu.json
+```
+
+##### Activation
+
+Run `/theme` inside Claude Code and select **Breu**, or set it in `~/.claude/settings.json`:
+
+```json
+{
+  "theme": "custom:breu"
+}
+```
+
+> **Tip:** Pair with a `#000000` terminal theme (such as Breu for Warp) for the pure-black OLED canvas; Claude Code's custom theme format styles UI, diffs, and fullscreen surfaces while code block syntax uses the built-in `Monokai Extended` highlighter. If `~/.claude/themes/` did not exist when Claude Code started, restart Claude Code once for the new theme to appear.
+
+##### Building from source
+
+```bash
+npm run build:claude
+# output: themes/breu-claude.json
+```
+
 ## Screenshots
 
 ### TypeScript
@@ -344,7 +378,7 @@ Explore additional language examples at [VS Code Themes](https://vscodethemes.co
 ## Features
 
 - True black (`#000000`) background for OLED displays
-- Multi-platform themes (VS Code, Warp, Gemini CLI, Zsh, OpenCode, T3 Code)
+- Multi-platform themes (VS Code, Warp, Gemini CLI, Zsh, OpenCode, T3 Code, Claude Code)
 - Full terminal ANSI color support
 - Semantic highlighting enabled
 - Comprehensive syntax highlighting for 15+ languages

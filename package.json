@@ -14,13 +14,14 @@
     "breu": "bin/breu.js"
   },
   "scripts": {
-    "build": "node ./scripts/build.js && npm run build:warp && npm run build:gemini && npm run build:zsh && npm run build:zsh-syntax && npm run build:opencode && npm run build:t3code",
+    "build": "node ./scripts/build.js && npm run build:warp && npm run build:gemini && npm run build:zsh && npm run build:zsh-syntax && npm run build:opencode && npm run build:t3code && npm run build:claude",
     "build:warp": "node ./scripts/build-warp.js",
     "build:gemini": "node ./scripts/build-gemini.js",
     "build:zsh": "node ./scripts/build-zsh.js",
     "build:zsh-syntax": "node ./scripts/build-zsh-syntax.js",
     "build:opencode": "node ./scripts/build-opencode.js",
     "build:t3code": "node ./scripts/build-t3code.js",
+    "build:claude": "node ./scripts/build-claude.js",
     "install:theme": "node ./bin/breu.js",
     "test": "node ./test/test_cli.js",
     "pack:check": "npm pack --dry-run",
@@ -59,6 +60,7 @@
     "gemini-cli",
     "opencode",
     "t3-code",
+    "claude-code",
     "cli"
   ],
   "icon": "assets/breu.png",

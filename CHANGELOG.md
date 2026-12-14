@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Claude Code custom theme (`npm run build:claude` → `themes/breu-claude.json`) with Breu palette overrides, OLED surface/diff blends, fullscreen surfaces, shimmer animations, subagent colors, and `claude` installer support in `bin/breu.js` (`docs/CLAUDECODE.md`)
 - Tracked developer documentation in the repository (`AGENTS.md`, `docs/DEVELOPMENT.md`, `docs/PUBLISHING.md`, `docs/OPENCODE.md`, and `docs/T3CODE.md`)
 - T3 Code theme specification (`docs/T3CODE.md`) documenting transparent/glass layering, color mapping, and Pierre Dark CSS syntax overrides
 

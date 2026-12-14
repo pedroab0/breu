@@ -25,6 +25,8 @@ assert.strictEqual(normalizeToolId('gemini-cli'), 'gemini');
 assert.strictEqual(normalizeToolId('opencode-cli'), 'opencode');
 assert.strictEqual(normalizeToolId('t3'), 't3code');
 assert.strictEqual(normalizeToolId('t3-code'), 't3code');
+assert.strictEqual(normalizeToolId('claude-code'), 'claude');
+assert.strictEqual(normalizeToolId('ClaudeCode'), 'claude');
 
 const parsedSpace = parseArgs(['--tools', 'warp,t3code', '--local', '--symlink', '--dry-run']);
 assert.deepStrictEqual(parsedSpace.tools, ['warp', 't3code']);
@@ -54,22 +56,22 @@ try {
   });
   assert.deepStrictEqual(
     allTools.map((t) => t.id),
-    ['vscode', 'warp', 'zsh', 'gemini', 'opencode', 't3code'],
+    ['vscode', 'warp', 'zsh', 'gemini', 'opencode', 't3code', 'claude'],
   );
 
   // Unknown tool resolution
-  const resolvedUnknown = resolveRequestedTools(['warp', 'unknown-tool', 't3'], allTools);
+  const resolvedUnknown = resolveRequestedTools(['warp', 'unknown-tool', 't3', 'claude-code'], allTools);
   assert.deepStrictEqual(
     resolvedUnknown.selected.map((t) => t.id),
-    ['warp', 't3code'],
+    ['warp', 't3code', 'claude'],
   );
   assert.deepStrictEqual(resolvedUnknown.unknown, ['unknown-tool']);
 
   // "all" resolution
   const resolvedAll = resolveRequestedTools(['all'], allTools);
-  assert.strictEqual(resolvedAll.selected.length, 6);
+  assert.strictEqual(resolvedAll.selected.length, 7);
   assert.strictEqual(resolvedAll.unknown.length, 0);
-  console.log('  ✓ getToolConfigs & resolveRequestedTools: exposes all 6 tools and validates input');
+  console.log('  ✓ getToolConfigs & resolveRequestedTools: exposes all 7 tools and validates input');
 
   // 3. VS Code / VSCodium multi-binary installation
   const invoked = [];
@@ -192,7 +194,29 @@ try {
     'utf8',
   );
   assert.strictEqual(geminiTool.checkEnv().ok, true);
-  console.log('  ✓ gemini & t3code: dry-run, symlink, copy, and activation checks work');
+
+  // Claude Code install ($CLAUDE_CONFIG_DIR + settings.json activation check)
+  const claudeCustomDir = path.join(tmpDir, 'claude-custom');
+  const claudeTools = getToolConfigs({
+    home: isolatedHome,
+    cwd: mockCwd,
+    env: { CLAUDE_CONFIG_DIR: claudeCustomDir },
+    platform: 'darwin',
+    commandExists: () => false,
+  });
+  const claudeTool = claudeTools.find((t) => t.id === 'claude');
+  claudeTool.install({ dryRun: true, useSymlink: false });
+  assert.ok(!fs.existsSync(claudeCustomDir), 'claude dry-run must not create files');
+  claudeTool.install({ dryRun: false, useSymlink: false });
+  assert.ok(fs.existsSync(path.join(claudeCustomDir, 'themes', 'breu.json')));
+  assert.strictEqual(claudeTool.checkEnv().ok, false);
+  fs.writeFileSync(
+    path.join(claudeCustomDir, 'settings.json'),
+    JSON.stringify({ theme: 'custom:breu' }),
+    'utf8',
+  );
+  assert.strictEqual(claudeTool.checkEnv().ok, true);
+  console.log('  ✓ gemini, t3code & claude: dry-run, symlink, copy, and activation checks work');
 
   // 8. CLI subprocess: --version, --help, --list
   const versionOut = execSync(`node "${CLI_PATH}" --version`, { encoding: 'utf8' }).trim();
@@ -206,7 +230,7 @@ try {
     encoding: 'utf8',
     env: { ...process.env, HOME: isolatedHome, NO_COLOR: '1' },
   });
-  for (const id of ['vscode', 'warp', 'zsh', 'gemini', 'opencode', 't3code']) {
+  for (const id of ['vscode', 'warp', 'zsh', 'gemini', 'opencode', 't3code', 'claude']) {
     assert.ok(listOut.includes(id), `--list should include ${id}`);
   }
   console.log('  ✓ cli flags: --version, --help, and --list behave as expected');

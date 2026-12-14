@@ -73,7 +73,7 @@ npm install -g @vscode/vsce ovsx
 Build all themes at once:
 
 ```bash
-npm run build          # Builds all targets (VS Code, Warp, Gemini, Zsh, OpenCode, T3 Code)
+npm run build          # Builds all targets (VS Code, Warp, Gemini, Zsh, OpenCode, T3 Code, Claude Code)
 ```
 
 Or build individual targets as needed:
@@ -85,6 +85,7 @@ npm run build:zsh        # Zsh prompt theme
 npm run build:zsh-syntax # Zsh syntax config
 npm run build:opencode   # OpenCode theme
 npm run build:t3code     # T3 Code theme
+npm run build:claude     # Claude Code theme
 ```
 
 This generates theme files in the `themes/` directory from `src/breu.yml`.
@@ -290,7 +291,7 @@ stale/
 ```
 
 - **Included:** `bin/breu.js` (CLI installer), all 7 generated themes in `themes/`, `README.md`, `CHANGELOG.md`, `LICENSE`, `package.json`.
-- **Result:** Produces a lean **~24 kB** tarball focused exclusively on fast execution for `npx @pedroab0/breu`.
+- **Result:** Produces a lean **~26 kB** tarball focused exclusively on fast execution for `npx @pedroab0/breu`.
 - **Verify:** Run `npm run pack:check` (`npm pack --dry-run`) to preview the tarball contents without publishing.
 
 ---
@@ -311,7 +312,7 @@ stale/
 1. **`vscode:prepublish`**: Executed automatically by `vsce package` and `vsce publish` to ensure theme JSON files are fresh.
 2. **`prepublishOnly`**: Executed automatically by `npm publish` before the package tarball is assembled.
 
-> **Note:** Both hooks invoke `npm run build`, compiling all 7 targets sequentially from `src/breu.yml`.
+> **Note:** Both hooks invoke `npm run build`, compiling all 8 targets sequentially from `src/breu.yml`.
 
 ---
 
@@ -443,6 +444,7 @@ Add secrets in GitHub repository settings:
 | `npm run build:zsh-syntax` | Build Zsh syntax config |
 | `npm run build:opencode` | Build OpenCode theme |
 | `npm run build:t3code` | Build T3 Code theme |
+| `npm run build:claude` | Build Claude Code theme |
 | `npm run install:theme` | Run interactive CLI theme installer locally |
 | `npm test` | Run CLI unit and subprocess tests (`test/test_cli.js`) |
 | `npm run pack:check` | Preview npm package tarball contents (`npm pack --dry-run`) |

@@ -19,7 +19,8 @@ breu/
 │   ├── breu.zsh-theme          # Generated Zsh prompt theme
 │   ├── breu-zsh-syntax.zsh     # Generated Zsh syntax highlighting
 │   ├── breu-opencode.json      # Generated OpenCode theme
-│   └── breu-t3code.json        # Generated T3 Code theme
+│   ├── breu-t3code.json        # Generated T3 Code theme
+│   └── breu-claude.json        # Generated Claude Code theme
 ├── scripts/
 │   ├── build.js                # YAML → VS Code JSON
 │   ├── build-warp.js           # YAML → Warp YAML
@@ -28,8 +29,10 @@ breu/
 │   ├── build-zsh-syntax.js     # YAML → Zsh syntax config
 │   ├── build-opencode.js       # YAML → OpenCode JSON
 │   ├── build-t3code.js         # YAML → T3 Code JSON
+│   ├── build-claude.js         # YAML → Claude Code JSON
 │   └── publish-npm.js          # Automated scoped npm publish pipeline
 ├── docs/
+│   ├── CLAUDECODE.md           # Claude Code theme specification
 │   ├── DEVELOPMENT.md          # This file
 │   ├── OPENCODE.md             # OpenCode theme specification
 │   ├── PUBLISHING.md           # Publishing guide
@@ -146,16 +149,17 @@ tokenColors:
 
 ### 3. Build Process & CLI Tooling
 
-Seven build scripts convert the YAML source into platform-specific themes, while additional tooling handles CLI installation and npm publishing:
+Eight build scripts convert the YAML source into platform-specific themes, while additional tooling handles CLI installation and npm publishing:
 
 ```bash
-npm run build            # All themes (VS Code + Warp + Gemini + Zsh + Zsh syntax + OpenCode + T3 Code)
+npm run build            # All themes (VS Code + Warp + Gemini + Zsh + Zsh syntax + OpenCode + T3 Code + Claude Code)
 npm run build:warp       # Warp terminal        → themes/breu-warp.yaml
 npm run build:gemini     # Gemini CLI           → themes/breu-gemini.json
 npm run build:zsh        # Zsh prompt theme     → themes/breu.zsh-theme
 npm run build:zsh-syntax # Zsh syntax config    → themes/breu-zsh-syntax.zsh
 npm run build:opencode   # OpenCode theme       → themes/breu-opencode.json
 npm run build:t3code     # T3 Code theme        → themes/breu-t3code.json
+npm run build:claude     # Claude Code theme    → themes/breu-claude.json
 npm run install:theme    # Run interactive installer CLI locally (node ./bin/breu.js)
 npm test                 # Run CLI installer unit & subprocess tests (test/test_cli.js)
 npm run pack:check       # Dry-run npm tarball contents (npm pack --dry-run)
@@ -211,12 +215,19 @@ npm run publish:npm      # Build, scope to @pedroab0/breu, and publish to npm
 3. Maps colors to T3 Code schema (`colors`, `syntax.dark`, and translucent glass `css`)
 4. Outputs `themes/breu-t3code.json`
 
+#### Claude Code Build (`scripts/build-claude.js`)
+
+1. Reads `src/breu.yml`
+2. Extracts `breu.base`, `breu.ansi`, and `breu.ui` arrays via positional destructuring
+3. Computes OLED surfaces via `mixHex()` and TrueColor diff tints via `darkTint()`, mapping 63 Breu tokens onto `base: "dark"`
+4. Outputs `themes/breu-claude.json`
+
 #### Universal CLI Installer (`bin/breu.js`)
 
 Breu ships an interactive terminal installer invoked via `npx @pedroab0/breu`:
 - **Zero runtime dependencies**: Pure Node.js using built-in `fs`, `path`, `os`, `child_process`, and `readline`.
-- **Cross-platform & env-aware detection**: Detects `code`/`codium`/`code-insiders` CLIs (installing to every detected editor binary), Warp (`~/.warp` or `$XDG_DATA_HOME/warp-terminal` on Linux), Zsh (`$ZSH`, `$ZSH_CUSTOM`, `$ZDOTDIR`), Gemini CLI (`$GEMINI_CLI_HOME` / `~/.gemini`), OpenCode (`$OPENCODE_CONFIG_DIR` / `$XDG_CONFIG_HOME/opencode` / `~/.config/opencode`), and T3 Code (`$T3_HOME` / `~/.t3` or `t3` CLI).
-- **Interactive multi-select**: Clack-style tree UI with keyboard navigation (`↑`/`↓` or `j`/`k`, `Space` or `1–6`, `a`, `Enter`, `ESC`/`q`), plus a numbered non-TTY fallback for piped stdin.
+- **Cross-platform & env-aware detection**: Detects `code`/`codium`/`code-insiders` CLIs (installing to every detected editor binary), Warp (`~/.warp` or `$XDG_DATA_HOME/warp-terminal` on Linux), Zsh (`$ZSH`, `$ZSH_CUSTOM`, `$ZDOTDIR`), Gemini CLI (`$GEMINI_CLI_HOME` / `~/.gemini`), OpenCode (`$OPENCODE_CONFIG_DIR` / `$XDG_CONFIG_HOME/opencode` / `~/.config/opencode`), T3 Code (`$T3_HOME` / `~/.t3` or `t3` CLI), and Claude Code (`$CLAUDE_CONFIG_DIR` / `~/.claude` or `claude` CLI).
+- **Interactive multi-select**: Clack-style tree UI with keyboard navigation (`↑`/`↓` or `j`/`k`, `Space` or `1–7`, `a`, `Enter`, `ESC`/`q`), plus a numbered non-TTY fallback for piped stdin.
 - **Automation flags**: `--all`/`-y`, `--tool`/`--tools` (supports aliases), `--global`/`--local`, `--symlink`, `--dry-run`, `--list`/`-l`, `--version`/`-v`, `--help`/`-h`.
 - **Automated tests**: Covered by `npm test` (`test/test_cli.js`).
 
@@ -348,7 +359,7 @@ Use VS Code's built-in scope inspector to see what scopes apply to any token:
 
 When using the Extension Development Host:
 - Edit `src/breu.yml`
-- Rebuild the relevant target (e.g. `npm run build` for all/VS Code, or `npm run build:warp`, `npm run build:gemini`, `npm run build:zsh`, `npm run build:zsh-syntax`, `npm run build:opencode`, `npm run build:t3code`)
+- Rebuild the relevant target (e.g. `npm run build` for all/VS Code, or `npm run build:warp`, `npm run build:gemini`, `npm run build:zsh`, `npm run build:zsh-syntax`, `npm run build:opencode`, `npm run build:t3code`, `npm run build:claude`)
 - In the dev window: `Cmd+Shift+P` → `Developer: Reload Window`
 
 #### Check Contrast Ratios
@@ -430,7 +441,7 @@ Use the 9 sample files in `examples/` (`.cs`, `.go`, `.html`, `.java`, `.js`, `.
 
 ### Theme Not Updating
 
-1. Ensure you ran the build for your target (`npm run build`, or individual `build:warp`, `build:gemini`, `build:zsh`, `build:zsh-syntax`, `build:opencode`, `build:t3code`)
+1. Ensure you ran the build for your target (`npm run build`, or individual `build:warp`, `build:gemini`, `build:zsh`, `build:zsh-syntax`, `build:opencode`, `build:t3code`, `build:claude`)
 2. Reload the Extension Development Host window
 3. Check for YAML syntax errors
 
@@ -459,3 +470,4 @@ Common issues:
 | Dracula Specification | https://spec.draculatheme.com |
 | Warp Custom Themes | https://docs.warp.dev/appearance/custom-themes |
 | Gemini CLI Themes | https://geminicli.com/docs/cli/themes/#custom-color-themes |
+| Claude Code Custom Themes | https://code.claude.com/docs/en/terminal-config#create-a-custom-theme |
