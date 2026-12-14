@@ -79,17 +79,26 @@ async function build() {
 
   // Pure black and translucent black surfaces layered over transparent chrome
   const BG_TRANSPARENT = withAlpha(BG, '00');
+  const BG_GLASS_BACKDROP = withAlpha(BG, '2E');
+  const BG_GLASS_MODAL = withAlpha(BG, '4D');
+  const BG_GLASS_POPUP = withAlpha(BG, '73');
   const BG_GLASS_MEDIUM = withAlpha(BG, '80');
   const BG_GLASS_BAR = withAlpha(BG, '99');
   const BG_GLASS_HEAVY = withAlpha(BG, 'CC');
   const BORDER_TRANSLUCENT = withAlpha(UI_BG_LIGHTER, '99');
+  const GLASS_BORDER = withAlpha(UI_FG_BRIGHT, '1A');
+  const GLASS_SHEEN_TOP = withAlpha(UI_FG_BRIGHT, '12');
+  const GLASS_SHEEN_BOTTOM = withAlpha(UI_FG_BRIGHT, '05');
+  const GLASS_RIM_HIGHLIGHT = withAlpha(UI_FG_BRIGHT, '1F');
+  const GLASS_SHADOW_MODAL = withAlpha(BG, 'B3');
+  const GLASS_SHADOW_POPUP = withAlpha(BG, 'A6');
   const SIDEBAR_BORDER_TRANSLUCENT = withAlpha(UI_BORDER, '99');
 
   const syntaxOverrideLines = buildSyntaxOverrideCss({
     FG, COMMENT, CYAN, GREEN, ORANGE, PINK, PURPLE, RED, YELLOW,
   });
 
-  // Custom CSS for transparent background, pure #000000 modals, and Breu syntax colors
+  // Custom CSS for transparent background, glass modals, and Breu syntax colors
   const css = [
     'html.dark,',
     'html.dark body,',
@@ -114,7 +123,15 @@ async function build() {
     '  backdrop-filter: blur(16px) saturate(1.15);',
     '}',
     '',
-    'html.dark [data-slot="composer-host"],',
+    'html.dark [data-slot="composer-host"] {',
+    `  background-color: ${BG_GLASS_MODAL} !important;`,
+    `  background-image: linear-gradient(180deg, ${GLASS_SHEEN_TOP} 0%, ${GLASS_SHEEN_BOTTOM} 100%) !important;`,
+    '  -webkit-backdrop-filter: blur(12px) saturate(1.35) brightness(1.08) !important;',
+    '  backdrop-filter: blur(12px) saturate(1.35) brightness(1.08) !important;',
+    `  border-color: ${GLASS_BORDER} !important;`,
+    `  box-shadow: inset 0 1px 0 0 ${GLASS_RIM_HIGHLIGHT}, 0 16px 40px ${GLASS_SHADOW_POPUP} !important;`,
+    '}',
+    '',
     'html.dark [data-user-message-bubble],',
     'html.dark [data-thread-details-card],',
     'html.dark [data-thread-terminal-drawer] {',
@@ -135,22 +152,52 @@ async function build() {
     '}',
     '',
     'html.dark .chat-markdown :not(pre) > code {',
-    `  color: ${GREEN} !important;`,
-    `  background-color: ${withAlpha(UI_BG_BADGE, '80')} !important;`,
-    `  border-color: ${UI_BORDER} !important;`,
+    `  color: ${CYAN} !important;`,
+    `  background-color: ${withAlpha(UI_BG_BADGE, '99')} !important;`,
+    `  border-color: ${BORDER_TRANSLUCENT} !important;`,
     '}',
     '',
     ...syntaxOverrideLines,
     '',
+    'html.dark [data-slot="dialog-backdrop"],',
+    'html.dark [data-slot="alert-dialog-backdrop"],',
+    'html.dark [data-slot="sheet-backdrop"],',
+    'html.dark [data-slot="drawer-backdrop"] {',
+    `  background-color: ${BG_GLASS_BACKDROP} !important;`,
+    '  -webkit-backdrop-filter: blur(4px) !important;',
+    '  backdrop-filter: blur(4px) !important;',
+    '}',
+    '',
     'html.dark [data-slot="dialog-popup"],',
     'html.dark [data-slot="alert-dialog-popup"],',
     'html.dark [data-slot="sheet-popup"],',
+    'html.dark [data-slot="drawer-popup"],',
+    'html.dark [data-slot="command-dialog-popup"] {',
+    `  background-color: ${BG_GLASS_MODAL} !important;`,
+    `  background-image: linear-gradient(180deg, ${GLASS_SHEEN_TOP} 0%, ${GLASS_SHEEN_BOTTOM} 100%) !important;`,
+    '  -webkit-backdrop-filter: blur(12px) saturate(1.35) brightness(1.08) !important;',
+    '  backdrop-filter: blur(12px) saturate(1.35) brightness(1.08) !important;',
+    `  border-color: ${GLASS_BORDER} !important;`,
+    `  box-shadow: inset 0 1px 0 0 ${GLASS_RIM_HIGHLIGHT}, 0 24px 64px ${GLASS_SHADOW_MODAL} !important;`,
+    '}',
+    '',
     'html.dark [data-slot="popover-popup"],',
     'html.dark [data-slot="menu-popup"],',
+    'html.dark [data-slot="context-menu-popup"],',
     'html.dark [data-slot="select-popup"],',
-    'html.dark [data-slot="tooltip-popup"] {',
-    `  background-color: ${BG} !important;`,
-    `  border-color: ${BORDER_TRANSLUCENT} !important;`,
+    'html.dark [data-slot="combobox-popup"],',
+    'html.dark [data-slot="autocomplete-popup"],',
+    'html.dark [data-slot="tooltip-popup"],',
+    'html.dark [data-slot="toast"],',
+    'html.dark [data-slot="toast-root"],',
+    'html.dark [data-slot="toast-popup"],',
+    'html.dark [data-sonner-toast] {',
+    `  background-color: ${BG_GLASS_POPUP} !important;`,
+    `  background-image: linear-gradient(180deg, ${GLASS_SHEEN_TOP} 0%, ${GLASS_SHEEN_BOTTOM} 100%) !important;`,
+    '  -webkit-backdrop-filter: blur(12px) saturate(1.3) brightness(1.05) !important;',
+    '  backdrop-filter: blur(12px) saturate(1.3) brightness(1.05) !important;',
+    `  border-color: ${GLASS_BORDER} !important;`,
+    `  box-shadow: inset 0 1px 0 0 ${GLASS_RIM_HIGHLIGHT}, 0 16px 40px ${GLASS_SHADOW_POPUP} !important;`,
     '}',
     '',
     'html.dark [data-slot="scroll-area-thumb"] {',
@@ -183,7 +230,7 @@ async function build() {
       toolbarControlHover: withAlpha(UI_BG_LIGHTER, '99'),
       surface: BG,
       surfaceRaised: BG,
-      surfaceOverlay: BG,
+      surfaceOverlay: BG_GLASS_POPUP,
       text: FG,
       textMuted: UI_FG_MUTED,
       border: BORDER_TRANSLUCENT,

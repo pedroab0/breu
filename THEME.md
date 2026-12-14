@@ -211,16 +211,17 @@ The OpenCode theme maps the Breu color palette to OpenCode's semantic UI, diff, 
 
 ## T3 Code Theme (`breu-t3code.json`)
 
-The T3 Code theme maps the Breu palette across T3 Code's 61 UI color roles, Highlights syntax tokens (`syntax.dark`), and custom CSS with a transparent chrome/conversation background and pure `#000000` modals and code blocks:
+The T3 Code theme maps the Breu palette across T3 Code's 61 UI color roles, Highlights syntax tokens (`syntax.dark`), and custom CSS with a transparent chrome/conversation background, frosted glass modals/popovers/toasts/composer, pure `#000000` code blocks, and cyan inline chat code:
 
 | T3 Code Role / Layer | Breu Anchor | Description |
 |---|---|---|
-| `canvas` / `surface` / `surfaceOverlay` / `codeBackground` | `*BG` (`#000000`) | Pure black canvas, cards, modals, and code blocks |
+| `canvas` / `surface` / `surfaceRaised` / `codeBackground` | `*BG` (`#000000`) | Pure black canvas, cards, and code blocks |
 | `chrome` / `terminalBackground` | `#00000000` | Transparent base chrome and terminal background |
+| `modals` / `composer` / `surfaceOverlay` (popovers & toasts) | `#0000004D` / `#00000073` | Frosted black glass surfaces (`blur(12px)`) with subtle light rim |
 | `sidebar` / `toolbar` | `#00000080` / `#00000099` | Translucent black glass navigation surfaces |
 | `text` / `codeForeground` / `terminalForeground` | `*FG` (`#F8F8F2`) | Default text |
 | `accent` / `messageAction` | `*BLUE` (`#179FFF`) | Primary actions and active accents |
-| `focus` / `update` / `terminalCursor` | `*CYAN` (`#8BE9FD`) | Focus rings, updates, and terminal cursor |
+| `focus` / `update` / `terminalCursor` / inline chat code | `*CYAN` (`#8BE9FD`) | Focus rings, updates, terminal cursor, and inline markdown code |
 | `error` / `warning` | `*RED` / `*ORANGE` | Error and warning states |
 | `syntax.dark` | Full Breu token map | Matches `src/breu.yml` / `themes/breu-color-theme.json` |
 

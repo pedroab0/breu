@@ -9,12 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- T3 Code theme (`npm run build:t3code` → `themes/breu-t3code.json`) with Breu palette, transparent background/glass surfaces, pure `#000000` modals/code blocks, and full Highlights syntax token mapping
+- T3 Code theme (`npm run build:t3code` → `themes/breu-t3code.json`) with Breu palette, transparent background/glass surfaces, frosted glass modals/composer/popovers/toasts, pure `#000000` code blocks, and full Highlights syntax token mapping
 - T3 Code detection and installation support in the NPX CLI installer (`bin/breu.js` / `--tools=t3code`)
 
 ### Changed
 
 - Included `build:t3code` in the multi-target `npm run build` pipeline
+- Refined T3 Code theme (`scripts/build-t3code.js` → `themes/breu-t3code.json`) with cyan (`#8BE9FD`) inline chat code and translucent frosted glass (`blur(12px)`) across modals, composer bar, popovers, menus, tooltips, and toasts
 - Refined OpenCode theme (`scripts/build-opencode.js` → `themes/breu-opencode.json`) with near-black `#08090B` element surfaces, pure `#000000` menus and selected list item text, bright ANSI diff highlights, and transparent diff context background
 - Updated `README.md` and `THEME.md` with T3 Code installation, OpenCode mappings, accurate theme rule counts, and build documentation
 
