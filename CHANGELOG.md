@@ -5,6 +5,18 @@ All notable changes to the Breu theme will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Tracked developer documentation in the repository (`AGENTS.md`, `docs/DEVELOPMENT.md`, `docs/PUBLISHING.md`, `docs/OPENCODE.md`, and `docs/T3CODE.md`)
+- T3 Code theme specification (`docs/T3CODE.md`) documenting transparent/glass layering, color mapping, and Pierre Dark CSS syntax overrides
+
+### Changed
+
+- Streamlined `AGENTS.md` with on-demand pointers to `docs/` and updated build, test, and publishing guides
+- Updated `.gitignore`, `.npmignore`, and `.vscodeignore` to keep `docs/ROADMAP.md` and `stale/` excluded from Git and published packages
+
 ## [1.2.0] - 2026-12-13
 
 ### Added
