@@ -47,9 +47,9 @@ anchors are needed since they appear only once in the output JSON.
 | `text` | `*FG` | `#F8F8F2` | Default foreground |
 | `textMuted` | `*UI_FG_MUTED` | `#9DA5B4` | Secondary/muted text |
 | `selectedListItemText` | `*BG` | `#000000` | High-contrast text on active selections and pills |
-| `background` | *(terminal)* | `none` | Inherits terminal background (preserves OLED black or terminal transparency) |
+| `background` | *(terminal)* | `none` | Inherits terminal background (preserves pure black or terminal transparency) |
 | `backgroundPanel` | *(terminal)* | `transparent` | Transparent panels for seamless terminal blending |
-| `backgroundElement` | *(derived)* | `#08090B` | Near-black OLED surface for prompt bar, `/` autocomplete, and active tab |
+| `backgroundElement` | *(derived)* | `#08090B` | Near-black dark surface for prompt bar, `/` autocomplete, and active tab |
 | `backgroundMenu` | `*BG` | `#000000` | Pure black dialogs, popups, and menus |
 | `border` | `*UI_GUIDE` | `#3B404B` | Default visible borders |
 | `borderActive` | `*UI_SELECTION` | `#484E5B` | Focused/active borders and scrollbar |

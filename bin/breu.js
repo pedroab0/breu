@@ -4,7 +4,7 @@
  * Breu Theme Installer CLI
  * https://github.com/pedroab0/breu
  *
- * Install the Breu pure-black (#000000) OLED theme for VS Code, Warp, Zsh,
+ * Install the Breu pure-black (#000000) dark theme for VS Code, Warp, Zsh,
  * Gemini CLI, OpenCode, T3 Code, and Claude Code.
  * Usage: npx @pedroab0/breu@latest [options]
  */
@@ -25,7 +25,7 @@ const PKG_VERSION = (() => {
   }
 })();
 
-// ANSI colors & styling (Breu OLED palette with NO_COLOR support)
+// ANSI colors & styling (Breu palette with NO_COLOR support)
 const isColorSupported = !process.env.NO_COLOR && (process.stdout.isTTY || Boolean(process.env.FORCE_COLOR));
 const ansi = (code, text) => (isColorSupported ? `\x1b[${code}m${text}\x1b[0m` : text);
 const style = {
@@ -62,7 +62,7 @@ const ui = {
 
 function printBanner() {
   ui.header(`Breu Theme Installer ${style.dim(`(v${PKG_VERSION} · by @pedroab0)`)}`);
-  ui.item(style.dim('Pure black (#000000) OLED theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode, T3 Code & Claude Code'));
+  ui.item(style.dim('Pure black (#000000) dark theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode, T3 Code & Claude Code'));
   ui.item(style.dim('https://github.com/pedroab0/breu'));
   ui.bar();
 }
@@ -461,7 +461,7 @@ function getToolConfigs(options = {}) {
     {
       id: 't3code',
       name: 'T3 Code',
-      description: 'Frosted glass surfaces over transparent OLED canvas',
+      description: 'Frosted glass surfaces over transparent dark canvas',
       targetDisplay: () => formatDisplayPath(path.join(t3Dir, 'userdata', 'themes', 'breu.json'), home),
       detect: () => {
         if (fs.existsSync(t3Dir)) return formatDisplayPath(t3Dir, home);
@@ -487,7 +487,7 @@ function getToolConfigs(options = {}) {
     {
       id: 'claude',
       name: 'Claude Code',
-      description: 'Custom OLED terminal theme with Breu UI, diff & fullscreen tokens',
+      description: 'Custom dark terminal theme with Breu UI, diff & fullscreen tokens',
       targetDisplay: () => formatDisplayPath(path.join(claudeDir, 'themes', 'breu.json'), home),
       detect: () => {
         if (fs.existsSync(claudeDir)) return formatDisplayPath(claudeDir, home);

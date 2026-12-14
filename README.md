@@ -4,7 +4,7 @@
 
 # Breu
 
-A dark theme with a true `#000000` black background for OLED displays — available for Visual Studio Code, Warp Terminal, Zsh, Gemini CLI, OpenCode, T3 Code, and Claude Code.
+A dark theme with a true `#000000` black background — available for Visual Studio Code, Warp Terminal, Zsh, Gemini CLI, OpenCode, T3 Code, and Claude Code.
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=pedroab0.breu"><img src="https://img.shields.io/open-vsx/dt/pedroab0/breu?style=for-the-badge&label=Open%20VSX%20Downloads&color=%238BE9FD" alt="Open VSX Downloads" /></a>
@@ -31,7 +31,7 @@ The interactive menu detects your installed tools and lets you pick exactly whic
 
 ```text
 ◆  Breu Theme Installer (v1.3.0 · by @pedroab0)
-│  Pure black (#000000) OLED theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode, T3 Code & Claude Code
+│  Pure black (#000000) dark theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode, T3 Code & Claude Code
 │  https://github.com/pedroab0/breu
 │
 ◇  Which tools would you like to install Breu for?
@@ -336,7 +336,7 @@ Run `/theme` inside Claude Code and select **Breu**, or set it in `~/.claude/set
 }
 ```
 
-> **Tip:** Pair with a `#000000` terminal theme (such as Breu for Warp) for the pure-black OLED canvas; Claude Code's custom theme format styles UI, diffs, and fullscreen surfaces while code block syntax uses the built-in `Monokai Extended` highlighter. If `~/.claude/themes/` did not exist when Claude Code started, restart Claude Code once for the new theme to appear.
+> **Tip:** Pair with a `#000000` terminal theme (such as Breu for Warp) for the pure-black dark canvas; Claude Code's custom theme format styles UI, diffs, and fullscreen surfaces while code block syntax uses the built-in `Monokai Extended` highlighter. If `~/.claude/themes/` did not exist when Claude Code started, restart Claude Code once for the new theme to appear.
 
 ##### Building from source
 
@@ -377,7 +377,7 @@ Explore additional language examples at [VS Code Themes](https://vscodethemes.co
 
 ## Features
 
-- True black (`#000000`) background for OLED displays
+- True black (`#000000`) dark background
 - Multi-platform themes (VS Code, Warp, Gemini CLI, Zsh, OpenCode, T3 Code, Claude Code)
 - Full terminal ANSI color support
 - Semantic highlighting enabled

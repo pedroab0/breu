@@ -175,9 +175,9 @@ The OpenCode theme maps the Breu color palette to OpenCode's semantic UI, diff, 
 | `text` | `*FG` | Primary text |
 | `textMuted` | `*UI_FG_MUTED` | Secondary text |
 | `selectedListItemText` | `*BG` | High-contrast text on active selections and pills |
-| `background` | `none` | Inherits terminal background (OLED true black) |
+| `background` | `none` | Inherits terminal background (true black) |
 | `backgroundPanel` | `transparent` | Transparent panel surfaces |
-| `backgroundElement` | `#08090B` | Near-black OLED surface for prompt bar, `/` autocomplete, and active tab |
+| `backgroundElement` | `#08090B` | Near-black dark surface for prompt bar, `/` autocomplete, and active tab |
 | `backgroundMenu` | `*BG` | Pure black (`#000000`) dialogs, popups, and menus |
 | `border` | `*UI_GUIDE` | Default visible borders |
 | `borderActive` | `*UI_SELECTION` | Active focus borders and scrollbar |
@@ -334,7 +334,7 @@ The T3 Code theme maps the Breu palette across T3 Code's 61 UI color roles, High
 
 ## Color Philosophy
 
-- **Pure black background** (`#000000`) - Maximum contrast, OLED-friendly
+- **Pure black background** (`#000000`) - Maximum contrast, deep dark canvas
 - **Cyan for keywords** - Reserved words stand out clearly
 - **Green for functions** - Easy to identify callable code
 - **Pink for types** - Distinguishes type information

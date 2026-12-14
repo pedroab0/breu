@@ -64,7 +64,7 @@ Every surface and overlay color is derived from `src/breu.yml` anchors via
 ### Code Blocks & Inline Code
 
 - **Fenced code blocks (`.chat-markdown-codeblock`)**: solid `#000000` (`*BG`)
-  for maximum OLED contrast, `*FG` text, `*UI_SELECTION` selection background,
+  for maximum dark contrast, `*FG` text, `*UI_SELECTION` selection background,
   and translucent `*UI_BORDER` (`99`) border.
 - **Inline code (`.chat-markdown :not(pre) > code`)**: `*CYAN` (`#8BE9FD`) text
   over translucent `*UI_BG_BADGE` (`#282C3499`) with translucent

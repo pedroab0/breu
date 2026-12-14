@@ -1,7 +1,7 @@
 # Claude Code Theme — Specification
 
 This document covers the Breu theme specification for **Claude Code**, including
-its custom JSON theme schema, base preset rationale, OLED surface and diff
+its custom JSON theme schema, base preset rationale, dark surface and diff
 blends, token mapping, known syntax-highlighting constraints, and installation
 workflow.
 
@@ -16,7 +16,7 @@ compiles `src/breu.yml` into `themes/breu-claude.json` using Claude Code's
 three-field custom theme schema:
 
 - **`name`**: `"Breu"` — display label shown in `/theme`.
-- **`base`**: `"dark"` — preserves 24-bit TrueColor rendering for subtle OLED
+- **`base`**: `"dark"` — preserves 24-bit TrueColor rendering for subtle dark
   diff tints and uses Claude Code's built-in `Monokai Extended` diff syntax
   theme.
 - **`overrides`**: 63 Breu color token overrides covering text/accents, status,
@@ -26,7 +26,7 @@ three-field custom theme schema:
 > **Pure black background:** Claude Code does not override your terminal
 > emulator's base canvas color. Pair Breu for Claude Code with a `#000000`
 > terminal theme (such as Breu for Warp via `themes/breu-warp.yaml`) for the
-> full OLED look.
+> full dark look.
 
 ---
 
@@ -59,10 +59,10 @@ Claude Code's custom theme JSON (`~/.claude/themes/*.json`) only accepts
      quantizes `#RRGGBB` overrides down to the xterm 256-color palette.
 3. **Why `dark-ansi` is not used:** In the xterm 256-color color cube, the
    lowest non-zero chromatic step is `95` (`#5F` → `ansi256(22)` `#005F00` and
-   `ansi256(52)` `#5F0000`). Any subtle dark OLED diff background below that
+   `ansi256(52)` `#5F0000`). Any subtle dark diff background below that
    threshold snaps to the grayscale ramp (`ansi256(233)`/`234`/`236`), while
    pushing above it yields overly bright, harsh diff bands. Keeping
-   `base: "dark"` preserves smooth 24-bit TrueColor OLED diff backgrounds
+   `base: "dark"` preserves smooth 24-bit TrueColor dark diff backgrounds
    matching Claude Code's calm default dark diff depth.
 
 > Users who prefer plain unhighlighted code blocks can toggle syntax
@@ -71,13 +71,13 @@ Claude Code's custom theme JSON (`~/.claude/themes/*.json`) only accepts
 
 ---
 
-## OLED Surfaces & Diff Blends
+## Dark Surfaces & Diff Blends
 
 Every output color is derived from `src/breu.yml` anchors — no hardcoded Breu
 hex strings exist in `scripts/build-claude.js`.
 
 - **`mixHex(hexA, hexB, weightB)`** linearly blends anchors against `*BG`
-  (`#000000`) for deep OLED fullscreen/message surfaces (and blends `*ORANGE`
+  (`#000000`) for deep dark fullscreen/message surfaces (and blends `*ORANGE`
   toward `*ANSI_BRIGHT_WHITE` for shimmer highlights).
 - **`darkTint(hex, brightness, purity = 0.65)`** scales the anchor's dominant
   RGB channel by `brightness` while dampening secondary channels by

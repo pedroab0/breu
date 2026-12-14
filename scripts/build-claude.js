@@ -25,7 +25,7 @@ function mixHex(hexA, hexB, weightB) {
   );
 }
 
-// Derive a subtle, saturated dark background tint from an anchor color for OLED diffs
+// Derive a subtle, saturated dark background tint from an anchor color for dark diffs
 function darkTint(hex, brightness, purity = 0.65) {
   const n = parseInt(hex.slice(1), 16);
   const channels = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
@@ -76,7 +76,7 @@ async function build() {
     , , , LIGHT_BLUE,
   ] = theme.breu.ui;
 
-  // Derived OLED surface & diff blends (all computed from breu.yml anchors)
+  // Derived dark surface & diff blends (all computed from breu.yml anchors)
   const SURFACE_USER = mixHex(BG, UI_BG_INPUT, 0.55);
   const SURFACE_USER_HOVER = mixHex(BG, UI_BG_INPUT, 0.85);
   const SURFACE_BASH = mixHex(BG, PINK, 0.08);
@@ -93,7 +93,7 @@ async function build() {
   const ORANGE_SHIMMER = mixHex(ORANGE, ANSI_BRIGHT_WHITE, 0.35);
 
   // Build Claude Code custom theme (TrueColor dark base keeps Monokai Extended
-  // diff syntax and avoids dark-ansi 256-color quantization of OLED diff tints)
+  // diff syntax and avoids dark-ansi 256-color quantization of dark diff tints)
   const claudeTheme = {
     name: 'Breu',
     base: 'dark',

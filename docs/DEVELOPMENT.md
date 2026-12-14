@@ -219,7 +219,7 @@ npm run publish:npm      # Build, scope to @pedroab0/breu, and publish to npm
 
 1. Reads `src/breu.yml`
 2. Extracts `breu.base`, `breu.ansi`, and `breu.ui` arrays via positional destructuring
-3. Computes OLED surfaces via `mixHex()` and TrueColor diff tints via `darkTint()`, mapping 63 Breu tokens onto `base: "dark"`
+3. Computes dark surfaces via `mixHex()` and TrueColor diff tints via `darkTint()`, mapping 63 Breu tokens onto `base: "dark"`
 4. Outputs `themes/breu-claude.json`
 
 #### Universal CLI Installer (`bin/breu.js`)
