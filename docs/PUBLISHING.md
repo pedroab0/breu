@@ -11,6 +11,7 @@ This guide covers publishing the Breu theme to the VS Code Marketplace and Open 
 | VS Code Marketplace | <https://marketplace.visualstudio.com/items?itemName=pedroab0.breu> |
 | Open VSX Registry | <https://open-vsx.org/extension/pedroab0/breu> |
 | npm Registry (CLI) | <https://www.npmjs.com/package/@pedroab0/breu> |
+| Zed Extension Registry | `breu-theme` via [`zed-industries/extensions`](https://github.com/zed-industries/extensions) (see [PUBLISHING_ZED.md](PUBLISHING_ZED.md)) |
 | GitHub Repository | <https://github.com/pedroab0/breu> |
 
 ---
@@ -73,7 +74,7 @@ npm install -g @vscode/vsce ovsx
 Build all themes at once:
 
 ```bash
-npm run build          # Builds all targets (VS Code, Warp, Gemini, Zsh, OpenCode, T3 Code, Claude Code)
+npm run build          # Builds all targets (VS Code, Warp, Gemini, Zsh, OpenCode, T3 Code, Claude Code, Zed)
 ```
 
 Or build individual targets as needed:
@@ -86,6 +87,7 @@ npm run build:zsh-syntax # Zsh syntax config
 npm run build:opencode   # OpenCode theme
 npm run build:t3code     # T3 Code theme
 npm run build:claude     # Claude Code theme
+npm run build:zed        # Zed editor theme
 ```
 
 This generates theme files in the `themes/` directory from `src/breu.yml`.
@@ -179,10 +181,14 @@ npm run publish:npm
 ```
 
 This runs `scripts/publish-npm.js`, which:
-1. Runs `npm run build` to compile all 7 theme outputs.
+1. Runs `npm run build` to compile all 9 theme outputs.
 2. Temporarily sets `"name": "@pedroab0/breu"` and public access in `package.json`.
 3. Publishes via `npm publish --access public` (prompting for 2FA/OTP if enabled).
 4. Restores `package.json` to `"name": "breu"` automatically, ensuring VS Code extension packaging continues to work cleanly.
+
+#### To Zed Extension Registry
+
+Breu maintains a self-contained Zed extension in `zed/` (`id = "breu-theme"`), with `zed/themes/breu.json` generated automatically by `npm run build:zed`. Follow [docs/PUBLISHING_ZED.md](PUBLISHING_ZED.md) to submit and update `breu-theme` in [`zed-industries/extensions`](https://github.com/zed-industries/extensions).
 
 ---
 
@@ -199,7 +205,7 @@ npm run pack:check
 
 # 3. Test locally (F5 in VS Code)
 
-# 4. Bump version in package.json
+# 4. Bump version in package.json and zed/extension.toml
 # 5. Update CHANGELOG.md
 
 # 6. Package
@@ -290,7 +296,7 @@ stale/
 *.vsix
 ```
 
-- **Included:** `bin/breu.js` (CLI installer), all 7 generated themes in `themes/`, `README.md`, `CHANGELOG.md`, `LICENSE`, `package.json`.
+- **Included:** `bin/breu.js` (CLI installer), all 9 generated themes in `themes/`, `README.md`, `CHANGELOG.md`, `LICENSE`, `package.json`.
 - **Result:** Produces a lean **~26 kB** tarball focused exclusively on fast execution for `npx @pedroab0/breu`.
 - **Verify:** Run `npm run pack:check` (`npm pack --dry-run`) to preview the tarball contents without publishing.
 
@@ -312,7 +318,7 @@ stale/
 1. **`vscode:prepublish`**: Executed automatically by `vsce package` and `vsce publish` to ensure theme JSON files are fresh.
 2. **`prepublishOnly`**: Executed automatically by `npm publish` before the package tarball is assembled.
 
-> **Note:** Both hooks invoke `npm run build`, compiling all 8 targets sequentially from `src/breu.yml`.
+> **Note:** Both hooks invoke `npm run build`, compiling all 9 targets sequentially from `src/breu.yml`.
 
 ---
 
@@ -373,7 +379,7 @@ Before each release:
 - [ ] All builds pass: `npm run build` (or individual `build:*` targets)
 - [ ] CLI tests and tarball check pass: `npm test && npm run pack:check`
 - [ ] Theme works locally (tested via F5)
-- [ ] Version bumped in `package.json`
+- [ ] Version bumped in `package.json` and `zed/extension.toml`
 - [ ] `CHANGELOG.md` updated
 - [ ] README is up to date
 - [ ] Git working directory is clean
@@ -381,6 +387,7 @@ Before each release:
 - [ ] Published to Open VSX (`ovsx publish`)
 - [ ] Published to npm Registry (`npm run publish:npm`)
 - [ ] Git tagged and pushed
+- [ ] Zed extension PR opened in `zed-industries/extensions` (see [PUBLISHING_ZED.md](PUBLISHING_ZED.md))
 
 ---
 
@@ -445,6 +452,7 @@ Add secrets in GitHub repository settings:
 | `npm run build:opencode` | Build OpenCode theme |
 | `npm run build:t3code` | Build T3 Code theme |
 | `npm run build:claude` | Build Claude Code theme |
+| `npm run build:zed` | Build Zed editor theme |
 | `npm run install:theme` | Run interactive CLI theme installer locally |
 | `npm test` | Run CLI unit and subprocess tests (`test/test_cli.js`) |
 | `npm run pack:check` | Preview npm package tarball contents (`npm pack --dry-run`) |

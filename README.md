@@ -4,7 +4,7 @@
 
 # Breu
 
-A dark theme with a true `#000000` black background — available for Visual Studio Code, Warp Terminal, Zsh, Gemini CLI, OpenCode, T3 Code, and Claude Code.
+A dark theme with a true `#000000` black background — available for Visual Studio Code, Warp Terminal, Zsh, Gemini CLI, OpenCode, T3 Code, Claude Code, and Zed.
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=pedroab0.breu"><img src="https://img.shields.io/open-vsx/dt/pedroab0/breu?style=for-the-badge&label=Open%20VSX%20Downloads&color=%238BE9FD" alt="Open VSX Downloads" /></a>
@@ -31,7 +31,7 @@ The interactive menu detects your installed tools and lets you pick exactly whic
 
 ```text
 ◆  Breu Theme Installer (v1.3.0 · by @pedroab0)
-│  Pure black (#000000) dark theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode, T3 Code & Claude Code
+│  Pure black (#000000) dark theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode, T3 Code, Claude Code & Zed
 │  https://github.com/pedroab0/breu
 │
 ◇  Which tools would you like to install Breu for?
@@ -42,8 +42,9 @@ The interactive menu detects your installed tools and lets you pick exactly whic
 │    [✔] 5. OpenCode [Detected: ~/.config/opencode]
 │    [✔] 6. T3 Code [Detected: ~/.t3]
 │    [✔] 7. Claude Code [Detected: ~/.claude]
+│    [✔] 8. Zed [Detected: ~/.config/zed]
 │
-│  Use ↑/↓ (or j/k) to move, [Space] or 1-7 to toggle, [a] all, [Enter] confirm (7), [ESC] exit
+│  Use ↑/↓ (or j/k) to move, [Space] or 1-8 to toggle, [a] all, [Enter] confirm (8), [ESC] exit
 ```
 
 #### What It Configures
@@ -57,6 +58,7 @@ The interactive menu detects your installed tools and lets you pick exactly whic
 | **OpenCode** | `$OPENCODE_CONFIG_DIR`, `$XDG_CONFIG_HOME/opencode`, `.opencode`, or CLI | Copies theme config to `.../themes/breu.json` (`--global` or `--local`) |
 | **T3 Code** | `$T3_HOME` / `~/.t3` or `t3` CLI | Copies theme config to `~/.t3/userdata/themes/breu.json` |
 | **Claude Code** | `$CLAUDE_CONFIG_DIR` / `~/.claude` or `claude` CLI | Copies theme config to `~/.claude/themes/breu.json` |
+| **Zed** | `$XDG_CONFIG_HOME/zed` / `~/.config/zed` (`%APPDATA%\Zed` on Windows) or `zed` CLI | Copies theme config to `~/.config/zed/themes/breu.json` |
 
 #### Non-Interactive & Automation Flags
 
@@ -345,6 +347,40 @@ npm run build:claude
 # output: themes/breu-claude.json
 ```
 
+#### Zed
+
+[Zed](https://zed.dev) loads custom local theme families from `~/.config/zed/themes/` (macOS/Linux) or `%APPDATA%\Zed\themes\` (Windows).
+
+##### Installation
+
+Copy the theme file to Zed's local themes directory:
+
+```bash
+mkdir -p ~/.config/zed/themes
+cp themes/breu-zed.json ~/.config/zed/themes/breu.json
+```
+
+##### Activation
+
+Open Zed's Theme Selector (`Cmd+K Cmd+T` on macOS / `Ctrl+K Ctrl+T` on Linux & Windows) and select **Breu**, **Breu Blurred** (frosted glass), or **Breu Transparent**, or set it in `~/.config/zed/settings.json`:
+
+```json
+{
+  "theme": {
+    "mode": "dark",
+    "dark": "Breu",
+    "light": "One Light"
+  }
+}
+```
+
+##### Building from source
+
+```bash
+npm run build:zed
+# output: themes/breu-zed.json
+```
+
 ## Screenshots
 
 ### TypeScript
@@ -378,7 +414,7 @@ Explore additional language examples at [VS Code Themes](https://vscodethemes.co
 ## Features
 
 - True black (`#000000`) dark background
-- Multi-platform themes (VS Code, Warp, Gemini CLI, Zsh, OpenCode, T3 Code, Claude Code)
+- Multi-platform themes (VS Code, Warp, Gemini CLI, Zsh, OpenCode, T3 Code, Claude Code, Zed)
 - Full terminal ANSI color support
 - Semantic highlighting enabled
 - Comprehensive syntax highlighting for 15+ languages

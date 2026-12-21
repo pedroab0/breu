@@ -1,6 +1,6 @@
 # Breu Theme Documentation
 
-A dark theme with a pure `#000000` black background and carefully curated color palette. Available for Visual Studio Code, Warp terminal, Zsh (prompt & syntax highlighting), Gemini CLI, OpenCode, and T3 Code. Can be installed across tools with a single command via NPX (`npx @pedroab0/breu`).
+A dark theme with a pure `#000000` black background and carefully curated color palette. Available for Visual Studio Code, Warp terminal, Zsh (prompt & syntax highlighting), Gemini CLI, OpenCode, T3 Code, Claude Code, and Zed. Can be installed across tools with a single command via NPX (`npx @pedroab0/breu`).
 
 ## Color Palette
 
@@ -224,6 +224,12 @@ The T3 Code theme maps the Breu palette across T3 Code's 61 UI color roles, High
 | `focus` / `update` / `terminalCursor` / inline chat code | `*CYAN` (`#8BE9FD`) | Focus rings, updates, terminal cursor, and inline markdown code |
 | `error` / `warning` | `*RED` / `*ORANGE` | Error and warning states |
 | `syntax.dark` | Full Breu token map | Matches `src/breu.yml` / `themes/breu-color-theme.json` |
+
+---
+
+## Zed Theme (`breu-zed.json`)
+
+The Zed theme targets Zed's `v0.2.0` Theme Family schema (`https://zed.dev/schema/themes/v0.2.0.json`) with three dark variants — **Breu** (pure `#000000` opaque canvas), **Breu Blurred** (`#000000B3` native OS blur with matching title/status bars, transparent panes, and `#0D0E11E6` popups), and **Breu Transparent** (`#000000CC` without blur) — plus full 16 ANSI + dim terminal colors, Git/diagnostic/Vim tokens, rainbow bracket `accents`, 8 multiplayer `players` entries (local cursor `*CYAN`, selection `*UI_SELECTION_50`), and 53 Tree-sitter `syntax` captures matching `src/breu.yml`. See `docs/ZED.md` for the complete mapping.
 
 ---
 

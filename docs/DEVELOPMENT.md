@@ -20,7 +20,8 @@ breu/
 │   ├── breu-zsh-syntax.zsh     # Generated Zsh syntax highlighting
 │   ├── breu-opencode.json      # Generated OpenCode theme
 │   ├── breu-t3code.json        # Generated T3 Code theme
-│   └── breu-claude.json        # Generated Claude Code theme
+│   ├── breu-claude.json        # Generated Claude Code theme
+│   └── breu-zed.json           # Generated Zed theme
 ├── scripts/
 │   ├── build.js                # YAML → VS Code JSON
 │   ├── build-warp.js           # YAML → Warp YAML
@@ -30,13 +31,22 @@ breu/
 │   ├── build-opencode.js       # YAML → OpenCode JSON
 │   ├── build-t3code.js         # YAML → T3 Code JSON
 │   ├── build-claude.js         # YAML → Claude Code JSON
+│   ├── build-zed.js            # YAML → Zed JSON
 │   └── publish-npm.js          # Automated scoped npm publish pipeline
 ├── docs/
 │   ├── CLAUDECODE.md           # Claude Code theme specification
 │   ├── DEVELOPMENT.md          # This file
 │   ├── OPENCODE.md             # OpenCode theme specification
 │   ├── PUBLISHING.md           # Publishing guide
-│   └── T3CODE.md               # T3 Code theme specification
+│   ├── PUBLISHING_ZED.md       # Zed Extension Registry publishing & update guide
+│   ├── T3CODE.md               # T3 Code theme specification
+│   └── ZED.md                  # Zed theme specification
+├── zed/
+│   ├── extension.toml          # Zed extension manifest (breu-theme)
+│   ├── LICENSE                 # MIT license for Zed extension
+│   ├── README.md               # Zed Extension Registry README
+│   └── themes/
+│       └── breu.json           # Generated Zed extension theme
 ├── test/
 │   └── test_cli.js             # CLI installer unit & subprocess tests
 ├── assets/
@@ -149,10 +159,10 @@ tokenColors:
 
 ### 3. Build Process & CLI Tooling
 
-Eight build scripts convert the YAML source into platform-specific themes, while additional tooling handles CLI installation and npm publishing:
+Nine build scripts convert the YAML source into platform-specific themes, while additional tooling handles CLI installation and npm publishing:
 
 ```bash
-npm run build            # All themes (VS Code + Warp + Gemini + Zsh + Zsh syntax + OpenCode + T3 Code + Claude Code)
+npm run build            # All themes (VS Code + Warp + Gemini + Zsh + Zsh syntax + OpenCode + T3 Code + Claude Code + Zed)
 npm run build:warp       # Warp terminal        → themes/breu-warp.yaml
 npm run build:gemini     # Gemini CLI           → themes/breu-gemini.json
 npm run build:zsh        # Zsh prompt theme     → themes/breu.zsh-theme
@@ -160,6 +170,7 @@ npm run build:zsh-syntax # Zsh syntax config    → themes/breu-zsh-syntax.zsh
 npm run build:opencode   # OpenCode theme       → themes/breu-opencode.json
 npm run build:t3code     # T3 Code theme        → themes/breu-t3code.json
 npm run build:claude     # Claude Code theme    → themes/breu-claude.json
+npm run build:zed        # Zed editor theme     → themes/breu-zed.json
 npm run install:theme    # Run interactive installer CLI locally (node ./bin/breu.js)
 npm test                 # Run CLI installer unit & subprocess tests (test/test_cli.js)
 npm run pack:check       # Dry-run npm tarball contents (npm pack --dry-run)
@@ -222,12 +233,19 @@ npm run publish:npm      # Build, scope to @pedroab0/breu, and publish to npm
 3. Computes dark surfaces via `mixHex()` and TrueColor diff tints via `darkTint()`, mapping 63 Breu tokens onto `base: "dark"`
 4. Outputs `themes/breu-claude.json`
 
+#### Zed Build (`scripts/build-zed.js`)
+
+1. Reads `src/breu.yml`
+2. Extracts `breu.base`, `breu.ansi`, `breu.ui`, and `breu.alpha` arrays via positional destructuring
+3. Maps colors onto Zed's `v0.2.0` Theme Family schema (`style`, `accents`, `players`, `syntax`, terminal ANSI + dim variants, Git, diagnostics, Vim/Helix modes)
+4. Outputs `themes/breu-zed.json` and `zed/themes/breu.json` (for the `zed/` extension package)
+
 #### Universal CLI Installer (`bin/breu.js`)
 
 Breu ships an interactive terminal installer invoked via `npx @pedroab0/breu`:
 - **Zero runtime dependencies**: Pure Node.js using built-in `fs`, `path`, `os`, `child_process`, and `readline`.
-- **Cross-platform & env-aware detection**: Detects `code`/`codium`/`code-insiders` CLIs (installing to every detected editor binary), Warp (`~/.warp` or `$XDG_DATA_HOME/warp-terminal` on Linux), Zsh (`$ZSH`, `$ZSH_CUSTOM`, `$ZDOTDIR`), Gemini CLI (`$GEMINI_CLI_HOME` / `~/.gemini`), OpenCode (`$OPENCODE_CONFIG_DIR` / `$XDG_CONFIG_HOME/opencode` / `~/.config/opencode`), T3 Code (`$T3_HOME` / `~/.t3` or `t3` CLI), and Claude Code (`$CLAUDE_CONFIG_DIR` / `~/.claude` or `claude` CLI).
-- **Interactive multi-select**: Clack-style tree UI with keyboard navigation (`↑`/`↓` or `j`/`k`, `Space` or `1–7`, `a`, `Enter`, `ESC`/`q`), plus a numbered non-TTY fallback for piped stdin.
+- **Cross-platform & env-aware detection**: Detects `code`/`codium`/`code-insiders` CLIs (installing to every detected editor binary), Warp (`~/.warp` or `$XDG_DATA_HOME/warp-terminal` on Linux), Zsh (`$ZSH`, `$ZSH_CUSTOM`, `$ZDOTDIR`), Gemini CLI (`$GEMINI_CLI_HOME` / `~/.gemini`), OpenCode (`$OPENCODE_CONFIG_DIR` / `$XDG_CONFIG_HOME/opencode` / `~/.config/opencode`), T3 Code (`$T3_HOME` / `~/.t3` or `t3` CLI), Claude Code (`$CLAUDE_CONFIG_DIR` / `~/.claude` or `claude` CLI), and Zed (`$XDG_CONFIG_HOME/zed` / `~/.config/zed`, `%APPDATA%\Zed` on Windows, or `zed` CLI).
+- **Interactive multi-select**: Clack-style tree UI with keyboard navigation (`↑`/`↓` or `j`/`k`, `Space` or `1–8`, `a`, `Enter`, `ESC`/`q`), plus a numbered non-TTY fallback for piped stdin.
 - **Automation flags**: `--all`/`-y`, `--tool`/`--tools` (supports aliases), `--global`/`--local`, `--symlink`, `--dry-run`, `--list`/`-l`, `--version`/`-v`, `--help`/`-h`.
 - **Automated tests**: Covered by `npm test` (`test/test_cli.js`).
 
@@ -359,7 +377,7 @@ Use VS Code's built-in scope inspector to see what scopes apply to any token:
 
 When using the Extension Development Host:
 - Edit `src/breu.yml`
-- Rebuild the relevant target (e.g. `npm run build` for all/VS Code, or `npm run build:warp`, `npm run build:gemini`, `npm run build:zsh`, `npm run build:zsh-syntax`, `npm run build:opencode`, `npm run build:t3code`, `npm run build:claude`)
+- Rebuild the relevant target (e.g. `npm run build` for all/VS Code, or `npm run build:warp`, `npm run build:gemini`, `npm run build:zsh`, `npm run build:zsh-syntax`, `npm run build:opencode`, `npm run build:t3code`, `npm run build:claude`, `npm run build:zed`)
 - In the dev window: `Cmd+Shift+P` → `Developer: Reload Window`
 
 #### Check Contrast Ratios
@@ -441,7 +459,7 @@ Use the 9 sample files in `examples/` (`.cs`, `.go`, `.html`, `.java`, `.js`, `.
 
 ### Theme Not Updating
 
-1. Ensure you ran the build for your target (`npm run build`, or individual `build:warp`, `build:gemini`, `build:zsh`, `build:zsh-syntax`, `build:opencode`, `build:t3code`, `build:claude`)
+1. Ensure you ran the build for your target (`npm run build`, or individual `build:warp`, `build:gemini`, `build:zsh`, `build:zsh-syntax`, `build:opencode`, `build:t3code`, `build:claude`, `build:zed`)
 2. Reload the Extension Development Host window
 3. Check for YAML syntax errors
 
@@ -471,3 +489,4 @@ Common issues:
 | Warp Custom Themes | https://docs.warp.dev/appearance/custom-themes |
 | Gemini CLI Themes | https://geminicli.com/docs/cli/themes/#custom-color-themes |
 | Claude Code Custom Themes | https://code.claude.com/docs/en/terminal-config#create-a-custom-theme |
+| Zed Themes | https://zed.dev/docs/themes |

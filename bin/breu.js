@@ -5,7 +5,7 @@
  * https://github.com/pedroab0/breu
  *
  * Install the Breu pure-black (#000000) dark theme for VS Code, Warp, Zsh,
- * Gemini CLI, OpenCode, T3 Code, and Claude Code.
+ * Gemini CLI, OpenCode, T3 Code, Claude Code, and Zed.
  * Usage: npx @pedroab0/breu@latest [options]
  */
 
@@ -62,7 +62,7 @@ const ui = {
 
 function printBanner() {
   ui.header(`Breu Theme Installer ${style.dim(`(v${PKG_VERSION} · by @pedroab0)`)}`);
-  ui.item(style.dim('Pure black (#000000) dark theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode, T3 Code & Claude Code'));
+  ui.item(style.dim('Pure black (#000000) dark theme for VS Code, Warp, Zsh, Gemini CLI, OpenCode, T3 Code, Claude Code & Zed'));
   ui.item(style.dim('https://github.com/pedroab0/breu'));
   ui.bar();
 }
@@ -74,7 +74,7 @@ ${style.bold('Usage:')}
   (or: breu [options] when installed globally)
 
 ${style.bold('Options:')}
-  --tool, --tools <list>   Target tool(s): vscode, warp, zsh, gemini, opencode, t3code, claude, or "all"
+  --tool, --tools <list>   Target tool(s): vscode, warp, zsh, gemini, opencode, t3code, claude, zed, or "all"
   --all, -y, --yes         Install for all detected tools without prompting
   --global                 Install user-wide (default)
   --local                  Install to workspace-local config where supported (OpenCode)
@@ -133,6 +133,7 @@ const TOOL_ALIASES = {
   't3-code': 't3code',
   'claude-code': 'claude',
   claudecode: 'claude',
+  'zed-editor': 'zed',
 };
 
 function normalizeToolId(raw) {
@@ -213,6 +214,12 @@ function getToolConfigs(options = {}) {
   const claudeDir = env.CLAUDE_CONFIG_DIR
     ? expandHome(env.CLAUDE_CONFIG_DIR, home)
     : path.join(home, '.claude');
+
+  // Zed path (macOS/Linux: $XDG_CONFIG_HOME/zed; Windows: %APPDATA%\Zed)
+  const zedDir =
+    platform === 'win32'
+      ? path.join(env.APPDATA ? expandHome(env.APPDATA, home) : path.join(home, 'AppData', 'Roaming'), 'Zed')
+      : path.join(xdgConfig, 'zed');
 
   return [
     {
@@ -518,6 +525,44 @@ function getToolConfigs(options = {}) {
         return {
           ok: false,
           hint: `Run /theme in Claude Code and select "Breu" (or set "theme": "custom:breu" in ${formatDisplayPath(settingsPath, home)}).`,
+        };
+      },
+    },
+    {
+      id: 'zed',
+      name: 'Zed',
+      description: 'Pure black editor theme with Tree-sitter syntax & ANSI terminal palette',
+      targetDisplay: () => formatDisplayPath(path.join(zedDir, 'themes', 'breu.json'), home),
+      detect: () => {
+        if (fs.existsSync(zedDir)) return formatDisplayPath(zedDir, home);
+        if (commandExists('zed')) return 'zed CLI';
+        return null;
+      },
+      install: ({ dryRun, useSymlink }) => {
+        const src = path.join(themesDir, 'breu-zed.json');
+        const dest = path.join(zedDir, 'themes', 'breu.json');
+        const display = formatDisplayPath(dest, home);
+        if (dryRun) {
+          return { ok: true, messages: [`[dry-run] Would write ${display}`], paths: [dest] };
+        }
+        const res = copyOrLinkFile(src, dest, useSymlink);
+        const mode = res.isSymlink ? 'symlinked' : 'copied';
+        return { ok: true, messages: [`${display} (${mode})`], paths: [dest] };
+      },
+      checkEnv: () => {
+        const settingsPath = path.join(zedDir, 'settings.json');
+        if (fs.existsSync(settingsPath)) {
+          try {
+            const raw = fs.readFileSync(settingsPath, 'utf8');
+            const match = raw.match(/"(?:theme|dark|light)"\s*:\s*"(Breu(?:\s+(?:Blurred|Transparent))?)"/i);
+            if (match) {
+              return { ok: true, hint: `Active ("${match[1]}") in ${formatDisplayPath(settingsPath, home)}.` };
+            }
+          } catch (_) {}
+        }
+        return {
+          ok: false,
+          hint: `Open Theme Selector (Cmd+K Cmd+T / Ctrl+K Ctrl+T) and select "Breu" (or set "theme": "Breu" in ${formatDisplayPath(settingsPath, home)}).`,
         };
       },
     },

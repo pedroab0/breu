@@ -27,6 +27,7 @@ assert.strictEqual(normalizeToolId('t3'), 't3code');
 assert.strictEqual(normalizeToolId('t3-code'), 't3code');
 assert.strictEqual(normalizeToolId('claude-code'), 'claude');
 assert.strictEqual(normalizeToolId('ClaudeCode'), 'claude');
+assert.strictEqual(normalizeToolId('zed-editor'), 'zed');
 
 const parsedSpace = parseArgs(['--tools', 'warp,t3code', '--local', '--symlink', '--dry-run']);
 assert.deepStrictEqual(parsedSpace.tools, ['warp', 't3code']);
@@ -56,22 +57,22 @@ try {
   });
   assert.deepStrictEqual(
     allTools.map((t) => t.id),
-    ['vscode', 'warp', 'zsh', 'gemini', 'opencode', 't3code', 'claude'],
+    ['vscode', 'warp', 'zsh', 'gemini', 'opencode', 't3code', 'claude', 'zed'],
   );
 
   // Unknown tool resolution
-  const resolvedUnknown = resolveRequestedTools(['warp', 'unknown-tool', 't3', 'claude-code'], allTools);
+  const resolvedUnknown = resolveRequestedTools(['warp', 'unknown-tool', 't3', 'claude-code', 'zed-editor'], allTools);
   assert.deepStrictEqual(
     resolvedUnknown.selected.map((t) => t.id),
-    ['warp', 't3code', 'claude'],
+    ['warp', 't3code', 'claude', 'zed'],
   );
   assert.deepStrictEqual(resolvedUnknown.unknown, ['unknown-tool']);
 
   // "all" resolution
   const resolvedAll = resolveRequestedTools(['all'], allTools);
-  assert.strictEqual(resolvedAll.selected.length, 7);
+  assert.strictEqual(resolvedAll.selected.length, 8);
   assert.strictEqual(resolvedAll.unknown.length, 0);
-  console.log('  ✓ getToolConfigs & resolveRequestedTools: exposes all 7 tools and validates input');
+  console.log('  ✓ getToolConfigs & resolveRequestedTools: exposes all 8 tools and validates input');
 
   // 3. VS Code / VSCodium multi-binary installation
   const invoked = [];
@@ -216,7 +217,42 @@ try {
     'utf8',
   );
   assert.strictEqual(claudeTool.checkEnv().ok, true);
-  console.log('  ✓ gemini, t3code & claude: dry-run, symlink, copy, and activation checks work');
+
+  // Zed install ($XDG_CONFIG_HOME/zed on Unix, %APPDATA%\Zed on Windows, JSONC settings.json check)
+  const zedConfigHome = path.join(tmpDir, 'zed-xdg');
+  const zedTools = getToolConfigs({
+    home: isolatedHome,
+    cwd: mockCwd,
+    env: { XDG_CONFIG_HOME: zedConfigHome },
+    platform: 'darwin',
+    commandExists: () => false,
+  });
+  const zedTool = zedTools.find((t) => t.id === 'zed');
+  zedTool.install({ dryRun: true, useSymlink: false });
+  assert.ok(!fs.existsSync(path.join(zedConfigHome, 'zed')), 'zed dry-run must not create files');
+  zedTool.install({ dryRun: false, useSymlink: false });
+  assert.ok(fs.existsSync(path.join(zedConfigHome, 'zed', 'themes', 'breu.json')));
+  assert.strictEqual(zedTool.checkEnv().ok, false);
+  fs.writeFileSync(
+    path.join(zedConfigHome, 'zed', 'settings.json'),
+    '// Zed JSONC settings\n{\n  "theme": { "mode": "dark", "dark": "Breu Blurred", "light": "One Light", },\n}\n',
+    'utf8',
+  );
+  assert.strictEqual(zedTool.checkEnv().ok, true);
+  assert.ok(zedTool.checkEnv().hint.includes('"Breu Blurred"'));
+
+  const zedWinAppData = path.join(tmpDir, 'zed-appdata');
+  const zedWinTool = getToolConfigs({
+    home: isolatedHome,
+    cwd: mockCwd,
+    env: { APPDATA: zedWinAppData },
+    platform: 'win32',
+    commandExists: () => false,
+  }).find((t) => t.id === 'zed');
+  zedWinTool.install({ dryRun: false, useSymlink: true });
+  const zedWinDest = path.join(zedWinAppData, 'Zed', 'themes', 'breu.json');
+  assert.ok(fs.lstatSync(zedWinDest).isSymbolicLink(), 'zed --symlink on Windows path should create a symlink');
+  console.log('  ✓ gemini, t3code, claude & zed: dry-run, symlink, copy, and activation checks work');
 
   // 8. CLI subprocess: --version, --help, --list
   const versionOut = execSync(`node "${CLI_PATH}" --version`, { encoding: 'utf8' }).trim();
@@ -230,7 +266,7 @@ try {
     encoding: 'utf8',
     env: { ...process.env, HOME: isolatedHome, NO_COLOR: '1' },
   });
-  for (const id of ['vscode', 'warp', 'zsh', 'gemini', 'opencode', 't3code', 'claude']) {
+  for (const id of ['vscode', 'warp', 'zsh', 'gemini', 'opencode', 't3code', 'claude', 'zed']) {
     assert.ok(listOut.includes(id), `--list should include ${id}`);
   }
   console.log('  ✓ cli flags: --version, --help, and --list behave as expected');
@@ -271,9 +307,51 @@ try {
   assert.deepStrictEqual(pkg.bin, { breu: 'bin/breu.js' });
   const npmignore = fs.readFileSync(path.join(ROOT_DIR, '.npmignore'), 'utf8');
   assert.ok(npmignore.includes('test/'), '.npmignore should exclude test/');
+  assert.ok(npmignore.includes('zed/'), '.npmignore should exclude zed/');
   const vscodeignore = fs.readFileSync(path.join(ROOT_DIR, '.vscodeignore'), 'utf8');
   assert.ok(vscodeignore.includes('test/**'), '.vscodeignore should exclude test/**');
-  console.log('  ✓ packaging hygiene: bin entry and ignore files verified');
+  assert.ok(vscodeignore.includes('zed/**'), '.vscodeignore should exclude zed/**');
+
+  const zedManifest = fs.readFileSync(path.join(ROOT_DIR, 'zed', 'extension.toml'), 'utf8');
+  assert.ok(zedManifest.includes('id = "breu-theme"'), 'zed/extension.toml should define id = "breu-theme"');
+  assert.ok(
+    zedManifest.includes(`version = "${pkg.version}"`),
+    'zed/extension.toml version should match package.json',
+  );
+  assert.ok(fs.existsSync(path.join(ROOT_DIR, 'zed', 'LICENSE')), 'zed/LICENSE should exist');
+  const zedThemeJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'themes', 'breu-zed.json'), 'utf8'));
+  assert.deepStrictEqual(
+    zedThemeJson.themes.map((t) => [t.name, t.style['background.appearance']]),
+    [
+      ['Breu', 'opaque'],
+      ['Breu Blurred', 'blurred'],
+      ['Breu Transparent', 'transparent'],
+    ],
+    'breu-zed.json should export Breu, Breu Blurred, and Breu Transparent variants',
+  );
+  for (const variant of zedThemeJson.themes.slice(1)) {
+    assert.strictEqual(
+      variant.style['title_bar.background'],
+      variant.style.background,
+      `${variant.name} title_bar.background should match window background`,
+    );
+    assert.strictEqual(
+      variant.style['title_bar.inactive_background'],
+      variant.style.background,
+      `${variant.name} title_bar.inactive_background should match window background`,
+    );
+    assert.strictEqual(
+      variant.style['status_bar.background'],
+      variant.style.background,
+      `${variant.name} status_bar.background should match window background`,
+    );
+  }
+  assert.strictEqual(
+    fs.readFileSync(path.join(ROOT_DIR, 'zed', 'themes', 'breu.json'), 'utf8'),
+    fs.readFileSync(path.join(ROOT_DIR, 'themes', 'breu-zed.json'), 'utf8'),
+    'zed/themes/breu.json should stay identical to themes/breu-zed.json',
+  );
+  console.log('  ✓ packaging hygiene: bin entry, ignore files, and zed/ extension manifest verified');
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
