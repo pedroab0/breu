@@ -1,6 +1,6 @@
 id = "breu-theme"
 name = "Breu Theme"
-version = "1.3.0"
+version = "1.4.0"
 schema_version = 1
 authors = ["Pedro Barbosa <p.brbsa@gmail.com>"]
 description = "A dark theme with a pure #000000 black background."

@@ -121,7 +121,7 @@ closed automatically without feedback):
    [breu-theme]
    submodule = "extensions/breu-theme"
    path = "zed"
-   version = "1.3.0"
+   version = "1.4.0"
    ```
    > Ensure `version` matches `zed/extension.toml` at the checked-out commit.
 
