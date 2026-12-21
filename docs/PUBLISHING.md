@@ -270,6 +270,10 @@ bin/**
 .npmignore
 AGENTS.md
 stale/**
+zed/**
+assets/breu.svg
+themes/**
+!themes/breu-color-theme.json
 ```
 
 - **Included:** `themes/` (color theme JSON), `assets/` (marketplace icons and screenshots), `package.json`, `README.md`, `CHANGELOG.md`, `THEME.md`, `LICENSE`.

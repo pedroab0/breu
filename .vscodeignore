@@ -16,3 +16,6 @@ bin/**
 AGENTS.md
 stale/**
 zed/**
+assets/breu.svg
+themes/**
+!themes/breu-color-theme.json
