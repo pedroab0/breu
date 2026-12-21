@@ -323,6 +323,79 @@ function buildUsageLimitCss(palette) {
   return lines;
 }
 
+// Build attribute selector list matching max(N%, ...) inline widths in [min..max]
+function buildMeterWidthRangeSelector(min, max) {
+  const selectors = [];
+  for (let pct = min; pct <= max; pct += 1) {
+    selectors.push(`[style*="max(${pct}%,"]`);
+  }
+  return selectors.join(', ');
+}
+
+// Build CSS rules for a compact thread-details meter block (Context, CPU, Memory, Disk)
+function buildMeterBarCss(blockId, varPrefix, tierRanges, palette) {
+  const {
+    CYAN, GREEN, ORANGE, RED, YELLOW, ANSI_BRIGHT_RED, UI_FG_LIGHT,
+  } = palette;
+
+  const ROW_SCOPE = `html.dark [data-thread-details-block-id="${blockId}"] [tabindex="0"]`;
+  const ROW = `${ROW_SCOPE}:has(> span:nth-child(3))`;
+  const BAR_MATCH = '> span:nth-child(2) > span[style*="width:"]';
+
+  const tierStyles = [
+    { bar: CYAN, accent: CYAN, track: withAlpha(CYAN, '24'), glow: withAlpha(CYAN, '59') },
+    { bar: GREEN, accent: GREEN, track: withAlpha(GREEN, '24'), glow: withAlpha(GREEN, '59') },
+    { bar: YELLOW, accent: YELLOW, track: withAlpha(YELLOW, '24'), glow: withAlpha(YELLOW, '59') },
+    { bar: ORANGE, accent: ORANGE, track: withAlpha(ORANGE, '26'), glow: withAlpha(ORANGE, '66') },
+    { bar: RED, accent: ANSI_BRIGHT_RED, track: withAlpha(RED, '2B'), glow: withAlpha(RED, '66') },
+  ];
+
+  const tiers = tierRanges.map((range, idx) => ({ range, ...tierStyles[idx] }));
+  const defaultTier = tiers[0];
+
+  const lines = [
+    `${ROW} {`,
+    `  --breu-${varPrefix}-bar: ${defaultTier.bar};`,
+    `  --breu-${varPrefix}-accent: ${defaultTier.accent};`,
+    `  --breu-${varPrefix}-track: ${defaultTier.track};`,
+    `  --breu-${varPrefix}-glow: ${defaultTier.glow};`,
+    '}',
+    '',
+    `${ROW} > span:nth-child(2) {`,
+    `  background-color: var(--breu-${varPrefix}-track) !important;`,
+    '}',
+    '',
+    `${ROW} ${BAR_MATCH} {`,
+    `  background-color: var(--breu-${varPrefix}-bar) !important;`,
+    `  box-shadow: 0 0 8px var(--breu-${varPrefix}-glow) !important;`,
+    '}',
+    '',
+    `${ROW} > span:nth-child(2) > span[style*="left:"] {`,
+    `  background-color: ${withAlpha(UI_FG_LIGHT, 'B3')} !important;`,
+    '}',
+    '',
+    `${ROW} > span:nth-child(3) {`,
+    `  color: var(--breu-${varPrefix}-accent) !important;`,
+    '}',
+  ];
+
+  // First tier (including 0% when no fill bar is rendered) inherits the base cyan defaults
+  for (const tier of tiers.slice(1)) {
+    const match = buildMeterWidthRangeSelector(tier.range[0], tier.range[1]);
+    lines.push(
+      '',
+      `${ROW_SCOPE}:has(> span:nth-child(3)):has(> span:nth-child(2) > span:is(${match})) {`,
+      `  --breu-${varPrefix}-bar: ${tier.bar};`,
+      `  --breu-${varPrefix}-accent: ${tier.accent};`,
+      `  --breu-${varPrefix}-track: ${tier.track};`,
+      `  --breu-${varPrefix}-glow: ${tier.glow};`,
+      '}',
+    );
+  }
+
+  return lines;
+}
+
 async function build() {
   console.log('Building Breu T3 Code theme...');
 
@@ -380,6 +453,26 @@ async function build() {
     ANSI_BRIGHT_RED, UI_FG_LIGHT, UI_FG_MUTED,
   });
 
+  const meterPalette = {
+    CYAN, GREEN, ORANGE, RED, YELLOW, ANSI_BRIGHT_RED, UI_FG_LIGHT,
+  };
+
+  // Context window calibrated to 1M tokens: <100k, 100-199k, 200-299k, 300-499k, 500k+
+  const contextBarLines = buildMeterBarCss(
+    'context',
+    'ctx',
+    [[0, 9], [10, 19], [20, 29], [30, 49], [50, 100]],
+    meterPalette,
+  );
+
+  // Machine load (CPU, Memory, Disk): 0-19%, 20-39%, 40-59%, 60-79%, 80-100%
+  const machineLoadBarLines = buildMeterBarCss(
+    'machineLoad',
+    'load',
+    [[0, 19], [20, 39], [40, 59], [60, 79], [80, 100]],
+    meterPalette,
+  );
+
   // Custom CSS for transparent background, glass modals, and Breu syntax colors
   const css = [
     'html.dark,',
@@ -424,6 +517,10 @@ async function build() {
     '}',
     '',
     ...usageLimitLines,
+    '',
+    ...contextBarLines,
+    '',
+    ...machineLoadBarLines,
     '',
     'html.dark .chat-markdown-codeblock {',
     `  background-color: ${BG} !important;`,

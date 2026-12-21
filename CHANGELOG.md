@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Tiered Breu styling for T3 Code sidebar usage limit pills and Usage → Limits modal bars (`scripts/build-t3code.js` → `themes/breu-t3code.json`), coloring tracks, fills, borders, refill hatching, pace markers, and percentages across six thresholds (`95–100%` cyan, `70–94%` green, `50–69%` yellow, `25–49%` orange, `1–24%` red, `0%` purple on black) with automatic mirroring for both remaining and consumed usage modes (`docs/T3CODE.md`)
+- Tiered Breu styling for T3 Code thread-details context window (`0–9%` cyan, `10–19%` green, `20–29%` yellow, `30–49%` orange, `50–100%` red — calibrated for 1M token windows) and machine load bars for CPU, Memory, and Disk (`0–19%` cyan, `20–39%` green, `40–59%` yellow, `60–79%` orange, `80–100%` red) with glowing bars, tinted tracks, and colored readouts (`docs/T3CODE.md`)
 
 ## [1.3.0] - 2026-12-14
 

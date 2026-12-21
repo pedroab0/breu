@@ -92,6 +92,22 @@ modes:
 | `1–24%` | `76–99%` | `*ANSI_BRIGHT_RED` (`#FF6E6E`) | `*RED` (`#FF5555`) | `*BG` + `99` |
 | `0%` | `100%` | `*PURPLE` (`#BD93F9`) | `*PURPLE` | `*BG` + `CC` |
 
+### Context Window & Machine Load Bars (`buildMeterBarCss`)
+
+Both the thread details context bar (`[data-thread-details-block-id="context"]`)
+and machine load bars (`[data-thread-details-block-id="machineLoad"]` — CPU,
+Memory, and Disk) expose their usage percentage via inline
+`style="width: max(N%, 6px)"`. `buildMeterBarCss()` styles their tracks, glowing
+fill bars, ticks, and readouts across five Breu tiers:
+
+| Tier | Context (1M calibration) | Machine Load (CPU / Memory / Disk) | Bar Anchor | Readout Anchor |
+|------|--------------------------|------------------------------------|------------|----------------|
+| Idle / Low | `0–9%` (`0 – 99k`) | `0–19%` | `*CYAN` (`#8BE9FD`) | `*CYAN` (`#8BE9FD`) |
+| Normal | `10–19%` (`100k – 199k`) | `20–39%` | `*GREEN` (`#50FA7B`) | `*GREEN` (`#50FA7B`) |
+| Moderate | `20–29%` (`200k – 299k`) | `40–59%` | `*YELLOW` (`#F1FA8C`) | `*YELLOW` (`#F1FA8C`) |
+| High | `30–49%` (`300k – 499k`) | `60–79%` | `*ORANGE` (`#FFB86C`) | `*ORANGE` (`#FFB86C`) |
+| Critical | `50–100%` (`500k+`) | `80–100%` | `*RED` (`#FF5555`) | `*ANSI_BRIGHT_RED` (`#FF6E6E`) |
+
 ---
 
 ## Core UI Color Mapping (`colors`)
