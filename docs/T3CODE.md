@@ -70,6 +70,28 @@ Every surface and overlay color is derived from `src/breu.yml` anchors via
   over translucent `*UI_BG_BADGE` (`#282C3499`) with translucent
   `*UI_BG_LIGHTER` (`99`) border.
 
+### Sidebar & Usage Modal Limit Bars (`buildUsageLimitCss`)
+
+T3 Code renders per-provider usage limits both as compact pills inside the
+thread details sidebar (`[data-thread-details-block-id="usage"]`) and as full
+progress cards inside the **Usage → Limits** modal. In both views, the inner
+fill element carries an inline `style="width: N%"` percentage.
+`buildUsageLimitCss()` styles both views with a dark Breu track, translucent
+horizontal fill gradient, subtle matching border, colored percentage readout,
+tinted pace marker, and (in the modal) tinted diagonal refill hatching and reset
+time chips across six tiers — automatically mirroring thresholds between
+**remaining** (`% left` / `% restante`) and **consumed** (`% used` / `% usado`)
+modes:
+
+| Remaining | Used | Accent Anchor | Fill / Border Anchor | Track |
+|-----------|------|---------------|----------------------|-------|
+| `95–100%` | `0–5%` | `*CYAN` (`#8BE9FD`) | `*CYAN` | `*BG` + `99` |
+| `70–94%` | `6–30%` | `*GREEN` (`#50FA7B`) | `*GREEN` | `*BG` + `99` |
+| `50–69%` | `31–50%` | `*YELLOW` (`#F1FA8C`) | `*YELLOW` | `*BG` + `99` |
+| `25–49%` | `51–75%` | `*ORANGE` (`#FFB86C`) | `*ORANGE` | `*BG` + `99` |
+| `1–24%` | `76–99%` | `*ANSI_BRIGHT_RED` (`#FF6E6E`) | `*RED` (`#FF5555`) | `*BG` + `99` |
+| `0%` | `100%` | `*PURPLE` (`#BD93F9`) | `*PURPLE` | `*BG` + `CC` |
+
 ---
 
 ## Core UI Color Mapping (`colors`)

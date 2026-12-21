@@ -46,6 +46,283 @@ function buildSyntaxOverrideCss(palette) {
   });
 }
 
+// Build attribute selector list matching integer percentages in [min..max]
+function buildWidthRangeSelector(min, max) {
+  const selectors = [];
+  for (let pct = min; pct <= max; pct += 1) {
+    selectors.push(`[style*="width: ${pct}%"]`);
+  }
+  return selectors.join(', ');
+}
+
+// Build CSS rules that style T3 Code sidebar and modal usage limit bars by remaining/used tier
+function buildUsageLimitCss(palette) {
+  const {
+    BG, FG, CYAN, GREEN, ORANGE, PURPLE, RED, YELLOW,
+    ANSI_BRIGHT_RED, UI_FG_LIGHT, UI_FG_MUTED,
+  } = palette;
+
+  const PILL_SCOPE = 'html.dark [data-thread-details-block-id="usage"] a';
+  const FILL_MATCH = '> span[aria-hidden="true"] > span[style*="width:"]';
+  const PILL = `${PILL_SCOPE}:has(${FILL_MATCH})`;
+
+  const MODAL_CARD_SCOPE = 'html.dark section > div';
+  const MODAL_SINGLE_BAR = '> div > div[style*="repeat(1,"] > button[type="button"][aria-label]';
+  const MODAL_BAR_SCOPE = 'html.dark section > div > div > div[style*="grid-template-columns"] > button[type="button"][aria-label]';
+  const MODAL_FILL_CHAIN = '> div[aria-hidden="true"] > div > div[aria-hidden="true"]:first-child';
+  const MODAL_BAR = `${MODAL_BAR_SCOPE}:has(${MODAL_FILL_CHAIN}[style*="width:"])`;
+  const MODAL_CARD = `${MODAL_CARD_SCOPE}:has(${MODAL_SINGLE_BAR} ${MODAL_FILL_CHAIN}[style*="width:"])`;
+
+  const MODE_REMAINING = ':not([aria-label*="% used" i]):not([aria-label*="% usado" i])';
+  const MODE_USED = ':is([aria-label*="% used" i], [aria-label*="% usado" i])';
+
+  const TRACK_DEFAULT = withAlpha(BG, '99');
+  const TRACK_MODAL = withAlpha(BG, 'B3');
+  const TRACK_DEPLETED = withAlpha(BG, 'CC');
+  const CARD_BG = withAlpha(BG, '80');
+  const CHIP_BG = withAlpha(BG, 'CC');
+
+  // Thresholds by remaining % (mirrored for used % when "Show usage consumed" is active)
+  const tiers = [
+    {
+      remaining: [95, 100],
+      used: [0, 5],
+      accent: CYAN,
+      fillStart: withAlpha(CYAN, '14'),
+      fillEnd: withAlpha(CYAN, '2E'),
+      modalFillStart: withAlpha(CYAN, '24'),
+      modalFillEnd: withAlpha(CYAN, '4D'),
+      border: withAlpha(CYAN, '40'),
+      borderHover: withAlpha(CYAN, '73'),
+      cardBorder: withAlpha(CYAN, '38'),
+      track: TRACK_DEFAULT,
+      modalTrack: TRACK_MODAL,
+      tick: withAlpha(CYAN, '80'),
+      label: UI_FG_LIGHT,
+    },
+    {
+      remaining: [70, 94],
+      used: [6, 30],
+      accent: GREEN,
+      fillStart: withAlpha(GREEN, '14'),
+      fillEnd: withAlpha(GREEN, '2E'),
+      modalFillStart: withAlpha(GREEN, '24'),
+      modalFillEnd: withAlpha(GREEN, '4D'),
+      border: withAlpha(GREEN, '40'),
+      borderHover: withAlpha(GREEN, '73'),
+      cardBorder: withAlpha(GREEN, '38'),
+      track: TRACK_DEFAULT,
+      modalTrack: TRACK_MODAL,
+      tick: withAlpha(GREEN, '80'),
+      label: UI_FG_LIGHT,
+    },
+    {
+      remaining: [50, 69],
+      used: [31, 50],
+      accent: YELLOW,
+      fillStart: withAlpha(YELLOW, '14'),
+      fillEnd: withAlpha(YELLOW, '2B'),
+      modalFillStart: withAlpha(YELLOW, '24'),
+      modalFillEnd: withAlpha(YELLOW, '4A'),
+      border: withAlpha(YELLOW, '40'),
+      borderHover: withAlpha(YELLOW, '73'),
+      cardBorder: withAlpha(YELLOW, '38'),
+      track: TRACK_DEFAULT,
+      modalTrack: TRACK_MODAL,
+      tick: withAlpha(YELLOW, '80'),
+      label: UI_FG_LIGHT,
+    },
+    {
+      remaining: [25, 49],
+      used: [51, 75],
+      accent: ORANGE,
+      fillStart: withAlpha(ORANGE, '17'),
+      fillEnd: withAlpha(ORANGE, '33'),
+      modalFillStart: withAlpha(ORANGE, '29'),
+      modalFillEnd: withAlpha(ORANGE, '54'),
+      border: withAlpha(ORANGE, '4D'),
+      borderHover: withAlpha(ORANGE, '80'),
+      cardBorder: withAlpha(ORANGE, '40'),
+      track: TRACK_DEFAULT,
+      modalTrack: TRACK_MODAL,
+      tick: withAlpha(ORANGE, '8C'),
+      label: UI_FG_LIGHT,
+    },
+    {
+      remaining: [1, 24],
+      used: [76, 99],
+      accent: ANSI_BRIGHT_RED,
+      fillStart: withAlpha(RED, '1C'),
+      fillEnd: withAlpha(RED, '38'),
+      modalFillStart: withAlpha(RED, '2E'),
+      modalFillEnd: withAlpha(RED, '5C'),
+      border: withAlpha(RED, '59'),
+      borderHover: withAlpha(RED, '8C'),
+      cardBorder: withAlpha(RED, '4D'),
+      track: TRACK_DEFAULT,
+      modalTrack: TRACK_MODAL,
+      tick: withAlpha(RED, '99'),
+      label: UI_FG_LIGHT,
+    },
+    {
+      remaining: [0, 0],
+      used: [100, 100],
+      accent: PURPLE,
+      fillStart: withAlpha(PURPLE, '14'),
+      fillEnd: withAlpha(PURPLE, '26'),
+      modalFillStart: withAlpha(PURPLE, '1F'),
+      modalFillEnd: withAlpha(PURPLE, '38'),
+      border: withAlpha(PURPLE, '59'),
+      borderHover: withAlpha(PURPLE, '8C'),
+      cardBorder: withAlpha(PURPLE, '4D'),
+      track: TRACK_DEPLETED,
+      modalTrack: TRACK_DEPLETED,
+      tick: withAlpha(PURPLE, '80'),
+      label: UI_FG_MUTED,
+    },
+  ];
+
+  const defaultTier = tiers[0];
+  const lines = [
+    `${PILL},`,
+    `${MODAL_BAR},`,
+    `${MODAL_CARD} {`,
+    `  --breu-limit-accent: ${defaultTier.accent};`,
+    `  --breu-limit-fill-start: ${defaultTier.fillStart};`,
+    `  --breu-limit-fill-end: ${defaultTier.fillEnd};`,
+    `  --breu-limit-modal-fill-start: ${defaultTier.modalFillStart};`,
+    `  --breu-limit-modal-fill-end: ${defaultTier.modalFillEnd};`,
+    `  --breu-limit-border: ${defaultTier.border};`,
+    `  --breu-limit-border-hover: ${defaultTier.borderHover};`,
+    `  --breu-limit-card-border: ${defaultTier.cardBorder};`,
+    `  --breu-limit-track: ${defaultTier.track};`,
+    `  --breu-limit-modal-track: ${defaultTier.modalTrack};`,
+    `  --breu-limit-tick: ${defaultTier.tick};`,
+    `  --breu-limit-label: ${defaultTier.label};`,
+    '}',
+    '',
+    `${PILL} {`,
+    '  border: 1px solid var(--breu-limit-border) !important;',
+    '  transition: border-color 150ms ease, color 150ms ease;',
+    '}',
+    '',
+    `${PILL}:is(:hover, :active, [data-popup-open]) {`,
+    '  background-color: transparent !important;',
+    '  border-color: var(--breu-limit-border-hover) !important;',
+    '}',
+    '',
+    `${PILL} > span[aria-hidden="true"] {`,
+    '  background-color: var(--breu-limit-track) !important;',
+    '  transition: filter 150ms ease;',
+    '}',
+    '',
+    `${PILL}:is(:hover, [data-popup-open]) > span[aria-hidden="true"] {`,
+    '  filter: brightness(1.18);',
+    '}',
+    '',
+    `${PILL} > span[aria-hidden="true"] > span[style*="width:"] {`,
+    '  background-color: transparent !important;',
+    '  background-image: linear-gradient(90deg, var(--breu-limit-fill-start) 0%, var(--breu-limit-fill-end) 100%) !important;',
+    '}',
+    '',
+    `${PILL} > span[aria-hidden="true"] > span[style*="inset-inline-start"] {`,
+    '  border-color: var(--breu-limit-tick) !important;',
+    '}',
+    '',
+    `${PILL} > span:nth-child(2) {`,
+    '  color: var(--breu-limit-label) !important;',
+    '}',
+    '',
+    `${PILL}:is(:hover, [data-popup-open]) > span:nth-child(2) {`,
+    `  color: ${FG} !important;`,
+    '}',
+    '',
+    `${PILL} > span:last-child {`,
+    '  color: var(--breu-limit-accent) !important;',
+    '}',
+    '',
+    `${MODAL_CARD} {`,
+    `  background-color: ${CARD_BG} !important;`,
+    '  border-color: var(--breu-limit-card-border) !important;',
+    '  transition: border-color 150ms ease;',
+    '}',
+    '',
+    `${MODAL_CARD} > div:first-child > span > span:first-child {`,
+    '  color: var(--breu-limit-accent) !important;',
+    '}',
+    '',
+    `${MODAL_BAR} {`,
+    '  --muted: var(--breu-limit-modal-track);',
+    '  --color-muted: var(--breu-limit-modal-track);',
+    '  box-shadow: inset 0 0 0 1px var(--breu-limit-border) !important;',
+    '  transition: box-shadow 150ms ease;',
+    '}',
+    '',
+    `${MODAL_BAR}:is(:hover, :active, [data-popup-open]) {`,
+    '  box-shadow: inset 0 0 0 1px var(--breu-limit-border-hover) !important;',
+    '}',
+    '',
+    `${MODAL_BAR} > div[aria-hidden="true"] {`,
+    '  transition: filter 150ms ease;',
+    '}',
+    '',
+    `${MODAL_BAR}:is(:hover, [data-popup-open]) > div[aria-hidden="true"] {`,
+    '  filter: brightness(1.15);',
+    '}',
+    '',
+    `${MODAL_BAR} ${MODAL_FILL_CHAIN} > div:first-child {`,
+    '  opacity: 1 !important;',
+    '  background-color: transparent !important;',
+    '  background-image: linear-gradient(90deg, var(--breu-limit-modal-fill-start) 0%, var(--breu-limit-modal-fill-end) 100%) !important;',
+    '}',
+    '',
+    `${MODAL_BAR} > div[aria-hidden="true"] > div > div[aria-hidden="true"]:nth-child(2),`,
+    `${MODAL_BAR} ${MODAL_FILL_CHAIN} > div[aria-hidden="true"]:nth-child(2) {`,
+    '  opacity: 0.28 !important;',
+    '  background-image: repeating-linear-gradient(135deg, transparent 0 1px, var(--breu-limit-accent) 1px 2px, transparent 2px 50%) !important;',
+    '}',
+    '',
+    `${MODAL_BAR} > span[aria-hidden="true"][style*="left:"] {`,
+    '  background-color: var(--breu-limit-accent) !important;',
+    '}',
+    '',
+    `${MODAL_BAR} > div:not([aria-hidden="true"]) > span[class*="bg-background"] {`,
+    `  background-color: ${CHIP_BG} !important;`,
+    '  border: 1px solid var(--breu-limit-border) !important;',
+    `  color: ${FG} !important;`,
+    '}',
+  ];
+
+  for (const tier of tiers) {
+    const remMatch = buildWidthRangeSelector(tier.remaining[0], tier.remaining[1]);
+    const usedMatch = buildWidthRangeSelector(tier.used[0], tier.used[1]);
+    lines.push(
+      '',
+      `${PILL_SCOPE}${MODE_REMAINING}:has(> span[aria-hidden="true"] > span:is(${remMatch})),`,
+      `${PILL_SCOPE}${MODE_USED}:has(> span[aria-hidden="true"] > span:is(${usedMatch})),`,
+      `${MODAL_BAR_SCOPE}${MODE_REMAINING}:has(${MODAL_FILL_CHAIN}:is(${remMatch})),`,
+      `${MODAL_BAR_SCOPE}${MODE_USED}:has(${MODAL_FILL_CHAIN}:is(${usedMatch})),`,
+      `${MODAL_CARD_SCOPE}:has(${MODAL_SINGLE_BAR}${MODE_REMAINING} ${MODAL_FILL_CHAIN}:is(${remMatch})),`,
+      `${MODAL_CARD_SCOPE}:has(${MODAL_SINGLE_BAR}${MODE_USED} ${MODAL_FILL_CHAIN}:is(${usedMatch})) {`,
+      `  --breu-limit-accent: ${tier.accent};`,
+      `  --breu-limit-fill-start: ${tier.fillStart};`,
+      `  --breu-limit-fill-end: ${tier.fillEnd};`,
+      `  --breu-limit-modal-fill-start: ${tier.modalFillStart};`,
+      `  --breu-limit-modal-fill-end: ${tier.modalFillEnd};`,
+      `  --breu-limit-border: ${tier.border};`,
+      `  --breu-limit-border-hover: ${tier.borderHover};`,
+      `  --breu-limit-card-border: ${tier.cardBorder};`,
+      `  --breu-limit-track: ${tier.track};`,
+      `  --breu-limit-modal-track: ${tier.modalTrack};`,
+      `  --breu-limit-tick: ${tier.tick};`,
+      `  --breu-limit-label: ${tier.label};`,
+      '}',
+    );
+  }
+
+  return lines;
+}
+
 async function build() {
   console.log('Building Breu T3 Code theme...');
 
@@ -98,6 +375,11 @@ async function build() {
     FG, COMMENT, CYAN, GREEN, ORANGE, PINK, PURPLE, RED, YELLOW,
   });
 
+  const usageLimitLines = buildUsageLimitCss({
+    BG, FG, CYAN, GREEN, ORANGE, PURPLE, RED, YELLOW,
+    ANSI_BRIGHT_RED, UI_FG_LIGHT, UI_FG_MUTED,
+  });
+
   // Custom CSS for transparent background, glass modals, and Breu syntax colors
   const css = [
     'html.dark,',
@@ -140,6 +422,8 @@ async function build() {
     '  backdrop-filter: blur(16px) saturate(1.12);',
     `  border-color: ${BORDER_TRANSLUCENT} !important;`,
     '}',
+    '',
+    ...usageLimitLines,
     '',
     'html.dark .chat-markdown-codeblock {',
     `  background-color: ${BG} !important;`,

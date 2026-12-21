@@ -5,6 +5,12 @@ All notable changes to the Breu theme will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Tiered Breu styling for T3 Code sidebar usage limit pills and Usage → Limits modal bars (`scripts/build-t3code.js` → `themes/breu-t3code.json`), coloring tracks, fills, borders, refill hatching, pace markers, and percentages across six thresholds (`95–100%` cyan, `70–94%` green, `50–69%` yellow, `25–49%` orange, `1–24%` red, `0%` purple on black) with automatic mirroring for both remaining and consumed usage modes (`docs/T3CODE.md`)
+
 ## [1.3.0] - 2026-12-14
 
 ### Added
