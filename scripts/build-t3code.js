@@ -69,7 +69,7 @@ function buildUsageLimitCss(palette) {
   const MODAL_CARD_SCOPE = 'html.dark section > div';
   const MODAL_SINGLE_BAR = '> div > div[style*="repeat(1,"] > button[type="button"][aria-label]';
   const MODAL_BAR_SCOPE = 'html.dark section > div > div > div[style*="grid-template-columns"] > button[type="button"][aria-label]';
-  const MODAL_FILL_CHAIN = '> div[aria-hidden="true"] > div > div[aria-hidden="true"]:first-child';
+  const MODAL_FILL_CHAIN = '> div[aria-hidden="true"] > div[aria-hidden="true"]:first-child';
   const MODAL_BAR = `${MODAL_BAR_SCOPE}:has(${MODAL_FILL_CHAIN}[style*="width:"])`;
   const MODAL_CARD = `${MODAL_CARD_SCOPE}:has(${MODAL_SINGLE_BAR} ${MODAL_FILL_CHAIN}[style*="width:"])`;
 
@@ -276,13 +276,13 @@ function buildUsageLimitCss(palette) {
     '  background-image: linear-gradient(90deg, var(--breu-limit-modal-fill-start) 0%, var(--breu-limit-modal-fill-end) 100%) !important;',
     '}',
     '',
-    `${MODAL_BAR} > div[aria-hidden="true"] > div > div[aria-hidden="true"]:nth-child(2),`,
+    `${MODAL_BAR} > div[aria-hidden="true"] > div[aria-hidden="true"]:nth-child(2),`,
     `${MODAL_BAR} ${MODAL_FILL_CHAIN} > div[aria-hidden="true"]:nth-child(2) {`,
     '  opacity: 0.28 !important;',
     '  background-image: repeating-linear-gradient(135deg, transparent 0 1px, var(--breu-limit-accent) 1px 2px, transparent 2px 50%) !important;',
     '}',
     '',
-    `${MODAL_BAR} > span[aria-hidden="true"][style*="left:"] {`,
+    `${MODAL_BAR} > div[aria-hidden="true"] > span[style*="left:"] > span > span {`,
     '  background-color: var(--breu-limit-accent) !important;',
     '}',
     '',
