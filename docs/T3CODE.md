@@ -43,14 +43,14 @@ Every surface and overlay color is derived from `src/breu.yml` anchors via
 
 | Constant | Formula | Opacity | Blur / Effect | Targets |
 |----------|---------|---------|---------------|---------|
-| `BG_TRANSPARENT` | `*BG` + `00` | 0% | None | `chrome`, `terminalBackground`, `html.dark`, `body`, `[data-settings-page-scroll]` |
+| `BG_TRANSPARENT` | `*BG` + `00` | 0% | None | `chrome`, `html.dark`, `body`, `[data-settings-page-scroll]` |
 | `BG_GLASS_BACKDROP` | `*BG` + `2E` | ~18% | `blur(4px)` | Dialog, alert-dialog, sheet, and drawer backdrops |
 | `BG_GLASS_MODAL` | `*BG` + `4D` | ~30% | `blur(12px) saturate(1.35) brightness(1.08)` + top sheen & rim highlight | Composer host (`[data-slot="composer-host"]`), dialogs, sheets, drawers, command dialog |
 | `BG_GLASS_POPUP` | `*BG` + `73` | ~45% | `blur(12px) saturate(1.3) brightness(1.05)` + top sheen & rim highlight | `surfaceOverlay`, popovers, menus, selects, comboboxes, tooltips, toasts (`[data-sonner-toast]`) |
 | `BG_GLASS_MEDIUM` | `*BG` + `80` | 50% | `blur(18px) saturate(1.15)` | `sidebar`, `muted`, `[data-slot="sidebar"]`, `[data-slot="sidebar-inner"]` |
 | `BG_GLASS_BAR` | `*BG` + `99` | 60% | `blur(16px) saturate(1.15)` | `toolbar`, `secondary`, `sidebarControlSurface`, `[data-chat-header]` |
 | `BG_GLASS_HEAVY` | `*BG` + `CC` | 80% | `blur(16px) saturate(1.12)` | `messageSurface`, user message bubbles, thread details card, terminal drawer |
-| `BG` | `*BG` | 100% | Solid `#000000` | `canvas`, `surface`, `surfaceRaised`, `codeBackground`, `.chat-markdown-codeblock` |
+| `BG` | `*BG` | 100% | Solid `#000000` | `canvas`, `surface`, `surfaceRaised`, `codeBackground`, `terminalBackground` (T3 Code replaces a transparent value with its own `#0E1218`), `.chat-markdown-codeblock` |
 
 ### Glass Highlights & Borders
 

@@ -59,7 +59,7 @@
     "sidebarRowActive": "#2C313A8C",
     "sidebarRowSelected": "#383E4A99",
     "sidebarBorder": "#181A1F99",
-    "terminalBackground": "#00000000",
+    "terminalBackground": "#000000",
     "terminalForeground": "#F8F8F2",
     "terminalCursor": "#8BE9FD",
     "terminalSelection": "#484E5B80",

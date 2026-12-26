@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - T3 Code Usage → Limits modal bars (`scripts/build-t3code.js`): updated fill, refill hatching, and pace marker selectors to match T3 Code's current markup so the tiered Breu colors apply again
 - T3 Code frosted glass styling now covers the command dialog backdrop, command overlay popup, and preview card popups
+- T3 Code integrated terminal background: `terminalBackground` is now opaque `#000000`, since T3 Code replaces a fully transparent value with its own `#0E1218` (`docs/T3CODE.md`)
 
 ## [1.4.0] - 2026-12-21
 

@@ -659,7 +659,8 @@ async function build() {
       sidebarRowActive: withAlpha(UI_BG_LIGHTER, '8C'),
       sidebarRowSelected: withAlpha(UI_LIST_FOCUS, '99'),
       sidebarBorder: SIDEBAR_BORDER_TRANSLUCENT,
-      terminalBackground: BG_TRANSPARENT,
+      // Opaque: T3 Code replaces a transparent terminal background with its own #0E1218
+      terminalBackground: BG,
       terminalForeground: FG,
       terminalCursor: CYAN,
       terminalSelection: UI_SELECTION_50,
